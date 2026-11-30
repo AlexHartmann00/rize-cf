@@ -85,7 +85,7 @@ class MuscleVisualization extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 const Text(
-                  'TRAINIERT',
+                  'GEFORDERT',
                   style: TextStyle(
                     color: Colors.white54,
                     fontSize: 10,

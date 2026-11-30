@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rize/base_widgets.dart';
 import 'package:rize/firestore.dart';
+import 'package:rize/helpers/video_preferences.dart';
 import 'package:rize/globals.dart' as globals;
 import 'package:rize/utils.dart' show Time;
 
@@ -16,6 +17,7 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   Time? _reminderTime;
   bool _saving = false;
+  bool _savingAutoplay = false;
 
   @override
   void initState() {
@@ -42,6 +44,24 @@ class _SettingsPageState extends State<SettingsPage> {
       }
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _setAutoplay(bool enabled) async {
+    if (_savingAutoplay) return;
+    setState(() => _savingAutoplay = true);
+    try {
+      await setVideoAutoplay(enabled);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Autoplay konnte nicht gespeichert werden.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _savingAutoplay = false);
     }
   }
 
@@ -290,6 +310,24 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(height: 20),
                   _SettingsCard(
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: videoAutoplay,
+                      builder: (context, enabled, _) => SwitchListTile.adaptive(
+                        title: const Text(
+                          'Videos automatisch abspielen',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        subtitle: const Text(
+                          'Ausgeschaltet starten Videos erst, wenn Du auf Play tippst. Die YouTube-Freigabe gilt weiterhin.',
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                        value: enabled,
+                        onChanged: _savingAutoplay ? null : _setAutoplay,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _SettingsCard(
                     child: ValueListenableBuilder<bool?>(
                       valueListenable: youtubeConsent,
                       builder: (context, allowed, _) => ListTile(
@@ -299,7 +337,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         ),
                         subtitle: Text(
                           allowed == true
-                              ? 'Immer erlaubt · Autoplay aktiv'
+                              ? 'Immer erlaubt'
                               : 'Nur einzeln freigeben',
                           style: const TextStyle(color: Colors.white70),
                         ),

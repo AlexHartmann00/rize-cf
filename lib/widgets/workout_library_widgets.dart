@@ -30,7 +30,7 @@ class WorkoutLibrarySearchField extends StatelessWidget {
       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
       cursorColor: colors.primary,
       decoration: InputDecoration(
-        hintText: 'Impulse oder Muskelgruppen suchen',
+        hintText: 'Übung oder Muskel suchen',
         hintStyle: TextStyle(
           color: Colors.white.withOpacity(0.52),
           fontWeight: FontWeight.w600,
@@ -91,7 +91,7 @@ class WorkoutLibraryHeader extends StatelessWidget {
 
     final String countLabel = isSearching
         ? '$visibleWorkoutCount von $totalWorkoutCount gefunden'
-        : '$totalWorkoutCount Impulse';
+        : '$totalWorkoutCount Übungen';
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -101,7 +101,7 @@ class WorkoutLibraryHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                'Impulsbibliothek',
+                'Bibliothek',
                 style: textTheme.headlineSmall?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w900,
@@ -110,7 +110,7 @@ class WorkoutLibraryHeader extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Finde den passenden Impuls für Deine Tagesaufgabe.',
+                'Alle Übungen im Überblick.',
                 style: textTheme.bodyMedium?.copyWith(
                   color: Colors.white.withOpacity(0.62),
                   fontWeight: FontWeight.w500,

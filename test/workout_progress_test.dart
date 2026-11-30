@@ -33,6 +33,57 @@ ScheduledWorkout session({int? actual, int completed = 1, int intensity = 1}) =>
 
 void main() {
   test(
+    'unilateral targets are rounded after intensity scaling for each side',
+    () {
+      for (final type in WorkoutType.values) {
+        final workout = session(completed: 0, intensity: 3)
+          ..workoutType = type
+          ..baseReps = 7
+          ..baseSeconds = 7
+          ..properties = [
+            WorkoutProperty(propertyType: 'unilateral', helpText: ''),
+          ];
+        expect(workoutTargetValue(workout), 15); // round(7 * 3 * .7)
+        final unit = type == WorkoutType.dynamic
+            ? 'Wiederholungen'
+            : 'Sekunden';
+        expect(workout.durationString, '15 $unit');
+        workout.schedule[0] = completedWorkoutStep(
+          workout.schedule[0],
+          actualValue: 30,
+          targetValue: 30,
+        );
+        final restored = ScheduledWorkout.fromJson(workout.toJson());
+        expect(restored.schedule.single.targetValue, 30); // both sides
+        expect(restored.progress, 1);
+        expect(workoutTargetValue(restored), 15);
+        expect(restored.baseReps, 7);
+        expect(restored.baseSeconds, 7);
+        workout.intensityFactor = 1;
+        workout.baseReps = workout.baseSeconds = 5;
+        expect(workoutTargetValue(workout), 4); // round(3.5)
+      }
+    },
+  );
+
+  test(
+    'bilateral targets and persisted historical targets keep their values',
+    () {
+      final workout = session(completed: 0, intensity: 3);
+      expect(workoutTargetValue(workout), 30);
+      workout.properties = [
+        WorkoutProperty(propertyType: 'unilateral', helpText: ''),
+      ];
+      workout.schedule[0] = completedWorkoutStep(
+        workout.schedule[0],
+        actualValue: 30,
+        targetValue: 60,
+      );
+      expect(ScheduledWorkout.fromJson(workout.toJson()).progress, .5);
+    },
+  );
+
+  test(
     'technique start advances through rounds without overwriting completions',
     () {
       final workout = session(completed: 0);
@@ -199,7 +250,7 @@ void main() {
       ),
     );
     expect(find.text('10 % des Tagesziels geschafft'), findsOneWidget);
-    expect(find.text('Impuls erledigt'), findsOneWidget);
+    expect(find.text('Impuls gesetzt'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets('completed plan shows every exercise and combined impact', (

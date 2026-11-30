@@ -70,6 +70,31 @@
     },
     {
       "id": "beginner_4",
+      "name": "Good Morning Hold",
+      "type": "time",
+      "baseReps": null,
+      "baseSeconds": 10,
+      "properties": [
+        {
+          "propertyType": null,
+          "helpText": null
+        }
+      ],
+      "impactScore": 0.04,
+      "muscleGroups": [
+        "Hamstrings",
+        "Glutes",
+        "Lower Back"
+      ],
+      "tags": [
+        "LowerBack"
+      ],
+      "description": "Stelle dich hüftbreit hin, die Hände an den Schläfen oder vor der Brust. Schiebe das Gesäß nach hinten und neige den geraden Oberkörper nach vorn, bis du eine Dehnung der Beinrückseite spürst. Halte diese Position.",
+      "coachingCues": "Rücken die ganze Zeit gerade halten, die Bewegung kommt aus der Hüfte. Knie leicht gebeugt und Bauch angespannt.",
+      "videoExplanationUrl": "https://youtu.be/RKl2RloGT30"
+    },
+    {
+      "id": "beginner_5",
       "name": "Wall Sit",
       "type": "time",
       "baseReps": null,
@@ -80,7 +105,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.04,
+      "impactScore": 0.05,
       "muscleGroups": [
         "Quadriceps",
         "Glutes"
@@ -93,7 +118,7 @@
       "videoExplanationUrl": "https://youtu.be/h9ToI3y1JIs"
     },
     {
-      "id": "beginner_5",
+      "id": "beginner_6",
       "name": "Wall Slides",
       "type": "reps",
       "baseReps": 6,
@@ -104,7 +129,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.05,
+      "impactScore": 0.06,
       "muscleGroups": [
         "Upper Back",
         "Rear Shoulders"
@@ -115,7 +140,7 @@
       "videoExplanationUrl": "https://youtu.be/lROSe3CGwFQ"
     },
     {
-      "id": "beginner_6",
+      "id": "beginner_7",
       "name": "Knee Push-Up Hold",
       "type": "time",
       "baseReps": null,
@@ -126,7 +151,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.06,
+      "impactScore": 0.07,
       "muscleGroups": [
         "Chest",
         "Front Shoulders",
@@ -143,7 +168,30 @@
       "videoExplanationUrl": "https://youtu.be/s_DCaJyGA4A"
     },
     {
-      "id": "beginner_7",
+      "id": "beginner_8",
+      "name": "Bridge Hold",
+      "type": "time",
+      "baseReps": null,
+      "baseSeconds": 12,
+      "properties": [
+        {
+          "propertyType": null,
+          "helpText": null
+        }
+      ],
+      "impactScore": 0.08,
+      "muscleGroups": [
+        "Glutes",
+        "Hamstrings",
+        "Lower Back"
+      ],
+      "tags": null,
+      "description": "Lege dich auf den Rücken, stelle die Füße hüftbreit auf und hebe das Becken an, bis Schultern, Hüfte und Knie eine Linie bilden. Halte diese Position oben.",
+      "coachingCues": "Gesäß fest anspannen und das Becken nicht absinken lassen. Knie bleiben über den Fersen und drücken nicht nach innen.",
+      "videoExplanationUrl": "https://youtu.be/nH28YNiJKSo"
+    },
+    {
+      "id": "beginner_9",
       "name": "Bird Dog Hold",
       "type": "time",
       "baseReps": null,
@@ -154,7 +202,7 @@
           "helpText": "Ein kompletter Satz pro Seite"
         }
       ],
-      "impactScore": 0.07,
+      "impactScore": 0.09,
       "muscleGroups": [
         "Lower Back",
         "Abs",
@@ -169,7 +217,7 @@
       "videoExplanationUrl": "https://youtu.be/r2bIQgKuu0w"
     },
     {
-      "id": "beginner_8",
+      "id": "beginner_10",
       "name": "Prone W Hold",
       "type": "time",
       "baseReps": null,
@@ -180,7 +228,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.08,
+      "impactScore": 0.1,
       "muscleGroups": [
         "Upper Back",
         "Rear Shoulders",
@@ -194,7 +242,7 @@
       "videoExplanationUrl": "https://youtu.be/Pjei4yQEdIw"
     },
     {
-      "id": "beginner_9",
+      "id": "beginner_11",
       "name": "Knee Push-Up Shouldertap",
       "type": "reps",
       "baseReps": 6,
@@ -205,7 +253,7 @@
           "helpText": "Rechts und links zusammen ergeben eine Wiederholung"
         }
       ],
-      "impactScore": 0.09,
+      "impactScore": 0.11,
       "muscleGroups": [
         "Chest",
         "Front Shoulders",
@@ -222,7 +270,32 @@
       "videoExplanationUrl": "https://youtu.be/y6GvCSyYWKg"
     },
     {
-      "id": "beginner_10",
+      "id": "beginner_12",
+      "name": "Good Morning",
+      "type": "reps",
+      "baseReps": 5,
+      "baseSeconds": null,
+      "properties": [
+        {
+          "propertyType": null,
+          "helpText": null
+        }
+      ],
+      "impactScore": 0.12,
+      "muscleGroups": [
+        "Hamstrings",
+        "Glutes",
+        "Lower Back"
+      ],
+      "tags": [
+        "LowerBack"
+      ],
+      "description": "Stelle dich hüftbreit hin, schiebe die Hüfte weit nach hinten und neige den Oberkörper mit geradem Rücken nach vorn. Spanne die Beinrückseite an und richte dich wieder kontrolliert auf.",
+      "coachingCues": "Rücken neutral halten, den Kopf in Verlängerung zur Wirbelsäule. Gewicht eher auf die Fersen bringen und die Bewegung aus der Hüfte einleiten, nicht aus dem unteren Rücken.",
+      "videoExplanationUrl": "https://youtu.be/kwV2lPZ-oTE"
+    },
+    {
+      "id": "beginner_13",
       "name": "Seated Towel Row Hold",
       "type": "time",
       "baseReps": null,
@@ -233,7 +306,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.1,
+      "impactScore": 0.13,
       "muscleGroups": [
         "Upper Back",
         "Rear Shoulders",
@@ -245,32 +318,7 @@
       "videoExplanationUrl": "https://youtu.be/BdTWUwyX838"
     },
     {
-      "id": "beginner_11",
-      "name": "Good Morning Hold",
-      "type": "time",
-      "baseReps": null,
-      "baseSeconds": 10,
-      "properties": [
-        {
-          "propertyType": null,
-          "helpText": null
-        }
-      ],
-      "impactScore": 0.11,
-      "muscleGroups": [
-        "Hamstrings",
-        "Glutes",
-        "Lower Back"
-      ],
-      "tags": [
-        "LowerBack"
-      ],
-      "description": "Stelle dich hüftbreit hin, die Hände an den Schläfen oder vor der Brust. Schiebe das Gesäß nach hinten und neige den geraden Oberkörper nach vorn, bis du eine Dehnung der Beinrückseite spürst. Halte diese Position.",
-      "coachingCues": "Rücken die ganze Zeit gerade halten, die Bewegung kommt aus der Hüfte. Knie leicht gebeugt und Bauch angespannt.",
-      "videoExplanationUrl": "https://youtu.be/RKl2RloGT30"
-    },
-    {
-      "id": "beginner_12",
+      "id": "beginner_14",
       "name": "Sumosquat Hold",
       "type": "time",
       "baseReps": null,
@@ -281,7 +329,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.12,
+      "impactScore": 0.14,
       "muscleGroups": [
         "Quadriceps",
         "Glutes"
@@ -294,7 +342,7 @@
       "videoExplanationUrl": "https://youtu.be/3BJfTPtPTQ4"
     },
     {
-      "id": "beginner_13",
+      "id": "beginner_15",
       "name": "Bird Dog",
       "type": "reps",
       "baseReps": 6,
@@ -305,7 +353,7 @@
           "helpText": "Ein kompletter Satz pro Seite"
         }
       ],
-      "impactScore": 0.13,
+      "impactScore": 0.15,
       "muscleGroups": [
         "Lower Back",
         "Abs",
@@ -320,30 +368,30 @@
       "videoExplanationUrl": "https://youtu.be/XV-b67MyJwc"
     },
     {
-      "id": "beginner_14",
-      "name": "Bridge Hold",
-      "type": "time",
-      "baseReps": null,
-      "baseSeconds": 12,
+      "id": "beginner_16",
+      "name": "Glute Bridge",
+      "type": "reps",
+      "baseReps": 6,
+      "baseSeconds": null,
       "properties": [
         {
           "propertyType": null,
           "helpText": null
         }
       ],
-      "impactScore": 0.14,
+      "impactScore": 0.16,
       "muscleGroups": [
         "Glutes",
         "Hamstrings",
         "Lower Back"
       ],
       "tags": null,
-      "description": "Lege dich auf den Rücken, stelle die Füße hüftbreit auf und hebe das Becken an, bis Schultern, Hüfte und Knie eine Linie bilden. Halte diese Position oben.",
-      "coachingCues": "Gesäß fest anspannen und das Becken nicht absinken lassen. Knie bleiben über den Fersen und drücken nicht nach innen.",
-      "videoExplanationUrl": "https://youtu.be/nH28YNiJKSo"
+      "description": "Lege dich auf den Rücken, stelle die Füße hüftbreit auf und hebe das Becken nach oben, bis Knie, Hüfte und Schultern eine Linie bilden. Senke das Becken anschließend kontrolliert wieder ab, ohne komplett zu entspannen.",
+      "coachingCues": "Fersen aktiv in den Boden drücken, Gesäß am höchsten Punkt anspannen und die Knie nicht nach außen oder innen wegkippen lassen. Lendenwirbelsäule stabil halten und die Bewegung nicht ins Hohlkreuz ziehen.",
+      "videoExplanationUrl": "https://youtu.be/W3gxzEGya4Q"
     },
     {
-      "id": "beginner_15",
+      "id": "beginner_17",
       "name": "Squat Hold",
       "type": "time",
       "baseReps": null,
@@ -354,7 +402,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.15,
+      "impactScore": 0.17,
       "muscleGroups": [
         "Quadriceps",
         "Glutes",
@@ -368,7 +416,7 @@
       "videoExplanationUrl": "https://youtu.be/n0eYFKl2on8"
     },
     {
-      "id": "beginner_16",
+      "id": "beginner_18",
       "name": "Dead Bug",
       "type": "reps",
       "baseReps": 5,
@@ -379,7 +427,7 @@
           "helpText": "Ein kompletter Satz pro Seite"
         }
       ],
-      "impactScore": 0.16,
+      "impactScore": 0.18,
       "muscleGroups": [
         "Abs"
       ],
@@ -389,7 +437,7 @@
       "videoExplanationUrl": "https://youtu.be/_mGyst5zaZ4"
     },
     {
-      "id": "beginner_17",
+      "id": "beginner_19",
       "name": "Knee Push-Up",
       "type": "reps",
       "baseReps": 5,
@@ -400,7 +448,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.17,
+      "impactScore": 0.19,
       "muscleGroups": [
         "Chest",
         "Front Shoulders",
@@ -417,32 +465,7 @@
       "videoExplanationUrl": "https://youtu.be/_l4aWFzK1yI"
     },
     {
-      "id": "beginner_18",
-      "name": "Good Morning",
-      "type": "reps",
-      "baseReps": 5,
-      "baseSeconds": null,
-      "properties": [
-        {
-          "propertyType": null,
-          "helpText": null
-        }
-      ],
-      "impactScore": 0.18,
-      "muscleGroups": [
-        "Hamstrings",
-        "Glutes",
-        "Lower Back"
-      ],
-      "tags": [
-        "LowerBack"
-      ],
-      "description": "Stelle dich hüftbreit hin, schiebe die Hüfte weit nach hinten und neige den Oberkörper mit geradem Rücken nach vorn. Spanne die Beinrückseite an und richte dich wieder kontrolliert auf.",
-      "coachingCues": "Rücken neutral halten, den Kopf in Verlängerung zur Wirbelsäule. Gewicht eher auf die Fersen bringen und die Bewegung aus der Hüfte einleiten, nicht aus dem unteren Rücken.",
-      "videoExplanationUrl": "https://youtu.be/kwV2lPZ-oTE"
-    },
-    {
-      "id": "beginner_19",
+      "id": "beginner_20",
       "name": "Side Plank Knees Down",
       "type": "time",
       "baseReps": null,
@@ -453,7 +476,7 @@
           "helpText": "Ein kompletter Satz pro Seite"
         }
       ],
-      "impactScore": 0.19,
+      "impactScore": 0.2,
       "muscleGroups": [
         "Obliques",
         "Abs"
@@ -467,7 +490,7 @@
       "videoExplanationUrl": "https://youtu.be/zSEUYhPdRx8"
     },
     {
-      "id": "beginner_20",
+      "id": "beginner_21",
       "name": "High Knees",
       "type": "time",
       "baseReps": null,
@@ -478,7 +501,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.2,
+      "impactScore": 0.21,
       "muscleGroups": [
         "Quadriceps",
         "Calves",
@@ -493,31 +516,8 @@
       "videoExplanationUrl": "https://youtu.be/IG7WjzuPleM"
     },
     {
-      "id": "beginner_21",
-      "name": "Towel Pull Row",
-      "type": "reps",
-      "baseReps": 6,
-      "baseSeconds": null,
-      "properties": [
-        {
-          "propertyType": null,
-          "helpText": null
-        }
-      ],
-      "impactScore": 0.21,
-      "muscleGroups": [
-        "Upper Back",
-        "Rear Shoulders",
-        "Biceps"
-      ],
-      "tags": null,
-      "description": "Halte ein Handtuch mit beiden Händen vor dem Körper auf Schulterhöhe und bringe es leicht auf Spannung nach außen. Ziehe das Handtuch horizontal Richtung Brust, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst. Strecke es dann wieder kontrolliert nach vorne.",
-      "coachingCues": "Spannung im Handtuch die ganze Zeit halten. Ellbogen nah am Körper führen und nicht nach oben ausweichen lassen. Schultern aktiv nach unten ziehen und das Brustbein anheben — die Bewegung kommt aus dem Rücken, nicht aus den Armen.",
-      "videoExplanationUrl": "https://youtu.be/RFhjA5JxvUA"
-    },
-    {
       "id": "beginner_22",
-      "name": "Glute Bridge",
+      "name": "Towel Pull Row",
       "type": "reps",
       "baseReps": 6,
       "baseSeconds": null,
@@ -529,14 +529,14 @@
       ],
       "impactScore": 0.22,
       "muscleGroups": [
-        "Glutes",
-        "Hamstrings",
-        "Lower Back"
+        "Upper Back",
+        "Rear Shoulders",
+        "Biceps"
       ],
       "tags": null,
-      "description": "Lege dich auf den Rücken, stelle die Füße hüftbreit auf und hebe das Becken nach oben, bis Knie, Hüfte und Schultern eine Linie bilden. Senke das Becken anschließend kontrolliert wieder ab, ohne komplett zu entspannen.",
-      "coachingCues": "Fersen aktiv in den Boden drücken, Gesäß am höchsten Punkt anspannen und die Knie nicht nach außen oder innen wegkippen lassen. Lendenwirbelsäule stabil halten und die Bewegung nicht ins Hohlkreuz ziehen.",
-      "videoExplanationUrl": "https://youtu.be/W3gxzEGya4Q"
+      "description": "Halte ein Handtuch mit beiden Händen vor dem Körper auf Schulterhöhe und bringe es leicht auf Spannung nach außen. Ziehe das Handtuch horizontal Richtung Brust, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst. Strecke es dann wieder kontrolliert nach vorne.",
+      "coachingCues": "Spannung im Handtuch die ganze Zeit halten. Ellbogen nah am Körper führen und nicht nach oben ausweichen lassen. Schultern aktiv nach unten ziehen und das Brustbein anheben — die Bewegung kommt aus dem Rücken, nicht aus den Armen.",
+      "videoExplanationUrl": "https://youtu.be/RFhjA5JxvUA"
     },
     {
       "id": "beginner_23",
@@ -619,36 +619,34 @@
     },
     {
       "id": "advanced_1",
-      "name": "Bear Crawl Hold",
-      "type": "time",
-      "baseReps": null,
-      "baseSeconds": 12,
+      "name": "Russian Twist Lower Body",
+      "type": "reps",
+      "baseReps": 8,
+      "baseSeconds": null,
       "properties": [
         {
           "propertyType": null,
-          "helpText": null
+          "helpText": "Jede Seite zählt als eine Wiederholung"
         }
       ],
       "impactScore": 0.26,
       "muscleGroups": [
-        "Abs",
-        "Front Shoulders",
-        "Quadriceps"
+        "Obliques",
+        "Abs"
       ],
       "tags": [
-        "Wrist",
-        "Shoulder"
+        "LowerBack"
       ],
-      "description": "Gehe in den Vierfüßlerstand und hebe beide Knie wenige Zentimeter vom Boden ab, ohne die Position der Wirbelsäule zu verändern. Halte diese Position statisch.",
-      "coachingCues": "Rücken neutral halten, Bauch nach innen ziehen und den Blick zwischen die Hände richten. Knie knapp über dem Boden schweben lassen, Hände und Füße fest in den Boden drücken und ruhig weiteratmen.",
-      "videoExplanationUrl": "https://youtu.be/tD8VxHKuNq0"
+      "description": "Lege dich auf den Rücken, hebe die Beine angewinkelt an und lege die Arme zur Stabilisierung seitlich ab. Senke die Knie kontrolliert abwechselnd nach links und rechts. Schwerer wird es mit gestreckten Beinen.",
+      "coachingCues": "Die Rotation kommt aus der Hüfte — es ist normal, dass sie dabei leicht anhebt. Bewegung langsam und kontrolliert ausführen, die Schultern bleiben am Boden. Aus der Bauchmitte arbeiten und die Knie nicht fallen lassen.",
+      "videoExplanationUrl": "https://youtu.be/3JRw4nqurSU"
     },
     {
       "id": "advanced_2",
       "name": "Towel Row Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 10,
+      "baseSeconds": 9,
       "properties": [
         {
           "propertyType": null,
@@ -671,7 +669,7 @@
       "name": "Split Squat Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 10,
+      "baseSeconds": 9,
       "properties": [
         {
           "propertyType": "unilateral",
@@ -845,27 +843,29 @@
     },
     {
       "id": "advanced_10",
-      "name": "Russian Twist Lower Body",
-      "type": "reps",
-      "baseReps": 8,
-      "baseSeconds": null,
+      "name": "Bear Crawl Hold",
+      "type": "time",
+      "baseReps": null,
+      "baseSeconds": 9,
       "properties": [
         {
           "propertyType": null,
-          "helpText": "Jede Seite zählt als eine Wiederholung"
+          "helpText": null
         }
       ],
       "impactScore": 0.35,
       "muscleGroups": [
-        "Obliques",
-        "Abs"
+        "Abs",
+        "Front Shoulders",
+        "Quadriceps"
       ],
       "tags": [
-        "LowerBack"
+        "Wrist",
+        "Shoulder"
       ],
-      "description": "Lege dich auf den Rücken, hebe die Beine angewinkelt an und lege die Arme zur Stabilisierung seitlich ab. Senke die Knie kontrolliert abwechselnd nach links und rechts. Schwerer wird es mit gestreckten Beinen.",
-      "coachingCues": "Die Rotation kommt aus der Hüfte — es ist normal, dass sie dabei leicht anhebt. Bewegung langsam und kontrolliert ausführen, die Schultern bleiben am Boden. Aus der Bauchmitte arbeiten und die Knie nicht fallen lassen.",
-      "videoExplanationUrl": "https://youtu.be/3JRw4nqurSU"
+      "description": "Gehe in den Vierfüßlerstand und hebe beide Knie wenige Zentimeter vom Boden ab, ohne die Position der Wirbelsäule zu verändern. Halte diese Position statisch.",
+      "coachingCues": "Rücken neutral halten, Bauch nach innen ziehen und den Blick zwischen die Hände richten. Knie knapp über dem Boden schweben lassen, Hände und Füße fest in den Boden drücken und ruhig weiteratmen.",
+      "videoExplanationUrl": "https://youtu.be/tD8VxHKuNq0"
     },
     {
       "id": "advanced_11",
@@ -945,27 +945,26 @@
     },
     {
       "id": "advanced_14",
-      "name": "Single Leg Bridge",
+      "name": "Elevated Bridge",
       "type": "reps",
-      "baseReps": 3,
+      "baseReps": 4,
       "baseSeconds": null,
       "properties": [
         {
-          "propertyType": "unilateral",
-          "helpText": "Ein kompletter Satz pro Seite"
+          "propertyType": null,
+          "helpText": null
         }
       ],
       "impactScore": 0.39,
       "muscleGroups": [
-        "Glutes",
         "Hamstrings",
-        "Lower Back",
-        "Abs"
+        "Glutes",
+        "Lower Back"
       ],
       "tags": null,
-      "description": "Lege dich auf den Rücken, stelle einen Fuß auf und strecke das andere Bein aus. Hebe das Becken über das Standbein an und senke es kontrolliert wieder ab.",
-      "coachingCues": "Becken gerade halten und nicht zur freien Seite abkippen. Gesäß des Standbeins fest anspannen.",
-      "videoExplanationUrl": "https://youtu.be/JL-KJbkOEdM"
+      "description": "Lege dich auf den Rücken und stelle beide Füße auf einen stabilen Stuhl oder eine erhöhte Fläche. Drücke das Becken nach oben, bis Oberschenkel und Oberkörper eine gerade Linie bilden. Senke es kontrolliert wieder ab.",
+      "coachingCues": "Gesäß oben fest anspannen und kurz halten. Das Becken nicht überstrecken — die Linie endet in der Hüfte, nicht im unteren Rücken. Der Stuhl muss sicher und stabil stehen. Schultern und Oberkörper bleiben am Boden.",
+      "videoExplanationUrl": "https://youtu.be/aJtoFPFktLc"
     },
     {
       "id": "advanced_15",
@@ -996,7 +995,7 @@
       "name": "Plank Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 10,
+      "baseSeconds": 8,
       "properties": [
         {
           "propertyType": null,
@@ -1120,26 +1119,27 @@
     },
     {
       "id": "advanced_21",
-      "name": "Elevated Bridge",
+      "name": "Single Leg Bridge",
       "type": "reps",
-      "baseReps": 4,
+      "baseReps": 3,
       "baseSeconds": null,
       "properties": [
         {
-          "propertyType": null,
-          "helpText": null
+          "propertyType": "unilateral",
+          "helpText": "Ein kompletter Satz pro Seite"
         }
       ],
       "impactScore": 0.46,
       "muscleGroups": [
-        "Hamstrings",
         "Glutes",
-        "Lower Back"
+        "Hamstrings",
+        "Lower Back",
+        "Abs"
       ],
       "tags": null,
-      "description": "Lege dich auf den Rücken und stelle beide Füße auf einen stabilen Stuhl oder eine erhöhte Fläche. Drücke das Becken nach oben, bis Oberschenkel und Oberkörper eine gerade Linie bilden. Senke es kontrolliert wieder ab.",
-      "coachingCues": "Gesäß oben fest anspannen und kurz halten. Das Becken nicht überstrecken — die Linie endet in der Hüfte, nicht im unteren Rücken. Der Stuhl muss sicher und stabil stehen. Schultern und Oberkörper bleiben am Boden.",
-      "videoExplanationUrl": "https://youtu.be/aJtoFPFktLc"
+      "description": "Lege dich auf den Rücken, stelle einen Fuß auf und strecke das andere Bein aus. Hebe das Becken über das Standbein an und senke es kontrolliert wieder ab.",
+      "coachingCues": "Becken gerade halten und nicht zur freien Seite abkippen. Gesäß des Standbeins fest anspannen.",
+      "videoExplanationUrl": "https://youtu.be/JL-KJbkOEdM"
     },
     {
       "id": "advanced_22",
@@ -1186,6 +1186,32 @@
     },
     {
       "id": "advanced_24",
+      "name": "Prone Y Hold",
+      "type": "time",
+      "baseReps": null,
+      "baseSeconds": 7,
+      "properties": [
+        {
+          "propertyType": null,
+          "helpText": null
+        }
+      ],
+      "impactScore": 0.49,
+      "muscleGroups": [
+        "Upper Back",
+        "Rear Shoulders",
+        "Lower Back"
+      ],
+      "tags": [
+        "LowerBack",
+        "Shoulder"
+      ],
+      "description": "Lege dich in Bauchlage und forme mit den Armen ein Y über dem Kopf, die Daumen zeigen nach oben. Hebe die Arme + Brustkorb leicht vom Boden ab und halte die Spannung im oberen Rücken und in der hinteren Schulter.",
+      "coachingCues": "Blick zum Boden richten, Nacken lang halten und den Bauch leicht anspannen, damit der Rücken nicht überstreckt. Arme nicht zu hoch reißen, sondern die Spannung zwischen den Schulterblättern bewusst halten.",
+      "videoExplanationUrl": "https://youtu.be/ULIMJIHeKEU"
+    },
+    {
+      "id": "advanced_25",
       "name": "Push-Up",
       "type": "reps",
       "baseReps": 4,
@@ -1196,7 +1222,7 @@
           "helpText": null
         }
       ],
-      "impactScore": 0.49,
+      "impactScore": 0.5,
       "muscleGroups": [
         "Chest",
         "Front Shoulders",
@@ -1212,36 +1238,10 @@
       "videoExplanationUrl": "https://youtu.be/4N9YT5IpN-U"
     },
     {
-      "id": "advanced_25",
-      "name": "Prone Y Hold",
-      "type": "time",
-      "baseReps": null,
-      "baseSeconds": 8,
-      "properties": [
-        {
-          "propertyType": null,
-          "helpText": null
-        }
-      ],
-      "impactScore": 0.5,
-      "muscleGroups": [
-        "Upper Back",
-        "Rear Shoulders",
-        "Lower Back"
-      ],
-      "tags": [
-        "LowerBack",
-        "Shoulder"
-      ],
-      "description": "Lege dich in Bauchlage und forme mit den Armen ein Y über dem Kopf, die Daumen zeigen nach oben. Hebe die Arme + Brustkorb leicht vom Boden ab und halte die Spannung im oberen Rücken und in der hinteren Schulter.",
-      "coachingCues": "Blick zum Boden richten, Nacken lang halten und den Bauch leicht anspannen, damit der Rücken nicht überstreckt. Arme nicht zu hoch reißen, sondern die Spannung zwischen den Schulterblättern bewusst halten.",
-      "videoExplanationUrl": "https://youtu.be/ULIMJIHeKEU"
-    },
-    {
       "id": "athlete_1",
       "name": "Single Leg Heel Raise",
       "type": "reps",
-      "baseReps": 4,
+      "baseReps": 3,
       "baseSeconds": null,
       "properties": [
         {
@@ -1263,7 +1263,7 @@
       "name": "Scissors Cross",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -1309,7 +1309,7 @@
       "name": "Plank Jacks",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 6,
       "properties": [
         {
           "propertyType": null,
@@ -1332,10 +1332,10 @@
     },
     {
       "id": "athlete_5",
-      "name": "Single Leg Wall Sit",
-      "type": "time",
-      "baseReps": null,
-      "baseSeconds": 6,
+      "name": "Lunge with Overhead Reach",
+      "type": "reps",
+      "baseReps": 3,
+      "baseSeconds": null,
       "properties": [
         {
           "propertyType": "unilateral",
@@ -1345,14 +1345,16 @@
       "impactScore": 0.55,
       "muscleGroups": [
         "Quadriceps",
-        "Glutes"
+        "Glutes",
+        "Front Shoulders"
       ],
       "tags": [
-        "Knee"
+        "Knee",
+        "Shoulder"
       ],
-      "description": "Lehne den Rücken an eine Wand und rutsche ab, bis die Oberschenkel waagerecht sind. Strecke ein Bein aus und halte das Gewicht auf dem Standbein.",
-      "coachingCues": "Knie des Standbeins über dem Sprunggelenk halten, nicht nach innen fallen lassen. Rücken flach an der Wand.",
-      "videoExplanationUrl": "https://youtu.be/zDpFbUZk3sM"
+      "description": "Mache einen Ausfallschritt nach vorn und strecke gleichzeitig beide Arme über den Kopf. Drücke dich wieder zurück in den Stand und senke die Arme.",
+      "coachingCues": "Vorderes Knie über dem Fuß halten und den Oberkörper aufrecht lassen. Schultern trotz Streckung tief halten.",
+      "videoExplanationUrl": "https://youtu.be/QV-wUMlJ5vA"
     },
     {
       "id": "athlete_6",
@@ -1386,7 +1388,7 @@
       "name": "Prone Swimmer",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -1413,7 +1415,7 @@
       "name": "Long Lever Glute Bridge Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -1564,7 +1566,7 @@
       "name": "Push-Up Iso Hold Bottom",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 7,
+      "baseSeconds": 6,
       "properties": [
         {
           "propertyType": null,
@@ -1591,7 +1593,7 @@
       "name": "Prone Superman Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": "unilateral",
@@ -1643,7 +1645,7 @@
       "name": "High Reverse Plank Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -1667,7 +1669,7 @@
     },
     {
       "id": "athlete_18",
-      "name": "Lunge with Overhead Reach",
+      "name": "Lunge to Knee Drive",
       "type": "reps",
       "baseReps": 3,
       "baseSeconds": null,
@@ -1681,22 +1683,22 @@
       "muscleGroups": [
         "Quadriceps",
         "Glutes",
-        "Front Shoulders"
+        "Calves",
+        "Abs"
       ],
       "tags": [
-        "Knee",
-        "Shoulder"
+        "Knee"
       ],
-      "description": "Mache einen Ausfallschritt nach vorn und strecke gleichzeitig beide Arme über den Kopf. Drücke dich wieder zurück in den Stand und senke die Arme.",
-      "coachingCues": "Vorderes Knie über dem Fuß halten und den Oberkörper aufrecht lassen. Schultern trotz Streckung tief halten.",
-      "videoExplanationUrl": "https://youtu.be/QV-wUMlJ5vA"
+      "description": "Mache einen Ausfallschritt nach hinten und drücke dich explosiv nach oben in den Einbeinstand. Das Knie berührt dabei die Hände.",
+      "coachingCues": "Auf dem Standbein stabil balancieren und das Knie über dem Fuß halten. Oberkörper aufrecht in der tiefen Ausfallschrittposition berührt das hintere Knie nicht den Boden.",
+      "videoExplanationUrl": "https://youtu.be/x_5xIXBoozc"
     },
     {
       "id": "athlete_19",
       "name": "Speed Skater",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -1875,7 +1877,7 @@
       "id": "elite_1",
       "name": "Plank + Rotation",
       "type": "reps",
-      "baseReps": 4,
+      "baseReps": 6,
       "baseSeconds": null,
       "properties": [
         {
@@ -1902,7 +1904,7 @@
       "name": "Pop Squats",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 6,
       "properties": [
         {
           "propertyType": null,
@@ -1955,7 +1957,7 @@
       "name": "V-Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -1977,7 +1979,7 @@
       "id": "elite_5",
       "name": "Diagonal Lunge",
       "type": "reps",
-      "baseReps": 4,
+      "baseReps": 6,
       "baseSeconds": null,
       "properties": [
         {
@@ -2101,7 +2103,7 @@
       "name": "Hollow Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 7,
+      "baseSeconds": 5,
       "properties": [
         {
           "propertyType": null,
@@ -2121,10 +2123,10 @@
     },
     {
       "id": "elite_11",
-      "name": "Lunge to Knee Drive",
-      "type": "reps",
-      "baseReps": 3,
-      "baseSeconds": null,
+      "name": "Single Leg Wall Sit",
+      "type": "time",
+      "baseReps": null,
+      "baseSeconds": 4,
       "properties": [
         {
           "propertyType": "unilateral",
@@ -2134,23 +2136,21 @@
       "impactScore": 0.86,
       "muscleGroups": [
         "Quadriceps",
-        "Glutes",
-        "Calves",
-        "Abs"
+        "Glutes"
       ],
       "tags": [
         "Knee"
       ],
-      "description": "Mache einen Ausfallschritt nach hinten und drücke dich explosiv nach oben in den Einbeinstand. Das Knie berührt dabei die Hände.",
-      "coachingCues": "Auf dem Standbein stabil balancieren und das Knie über dem Fuß halten. Oberkörper aufrecht in der tiefen Ausfallschrittposition berührt das hintere Knie nicht den Boden.",
-      "videoExplanationUrl": "https://youtu.be/x_5xIXBoozc"
+      "description": "Lehne den Rücken an eine Wand und rutsche ab, bis die Oberschenkel waagerecht sind. Strecke ein Bein aus und halte das Gewicht auf dem Standbein.",
+      "coachingCues": "Knie des Standbeins über dem Sprunggelenk halten, nicht nach innen fallen lassen. Rücken flach an der Wand.",
+      "videoExplanationUrl": "https://youtu.be/zDpFbUZk3sM"
     },
     {
       "id": "elite_12",
       "name": "Jump Squat",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 7,
+      "baseSeconds": 6,
       "properties": [
         {
           "propertyType": null,
@@ -2203,7 +2203,7 @@
       "id": "elite_14",
       "name": "One Arm Towel Row",
       "type": "reps",
-      "baseReps": 2,
+      "baseReps": 3,
       "baseSeconds": null,
       "properties": [
         {
@@ -2227,7 +2227,7 @@
       "name": "Reverse Plank High Knees",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 8,
+      "baseSeconds": 7,
       "properties": [
         {
           "propertyType": null,
@@ -2253,7 +2253,7 @@
       "id": "elite_16",
       "name": "Side Plank Elbow to Knee",
       "type": "reps",
-      "baseReps": 3,
+      "baseReps": 2,
       "baseSeconds": null,
       "properties": [
         {
@@ -2464,7 +2464,7 @@
       "name": "Single Leg Long Lever Hold",
       "type": "time",
       "baseReps": null,
-      "baseSeconds": 6,
+      "baseSeconds": 5,
       "properties": [
         {
           "propertyType": "unilateral",

@@ -413,7 +413,11 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
     );
   }
 
-  Widget _pageShell({required List<Widget> children, int? streak}) {
+  Widget _pageShell({
+    required List<Widget> children,
+    int? streak,
+    bool isCompleted = false,
+  }) {
     final DateTime now = DateTime.now();
 
     return SafeArea(
@@ -432,7 +436,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
                     authServiceNotifier.value.currentUser?.displayName,
                     now,
                   ),
-                  subtitle: dailyMotivation(now),
+                  subtitle: dailyMotivation(now, isCompleted: isCompleted),
                   streak: streak,
                 ),
                 const SizedBox(height: 18),
@@ -507,16 +511,6 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
                 ),
                 muscleVisualization: MuscleVisualization(workout: entry.$2),
                 onOpenTechnique: () => _openWorkout(entry.$2),
-                onReset: entry.$1 == 0
-                    ? () async {
-                        await deleteDailyWorkoutPlan();
-                        if (!mounted) return;
-                        setState(() {
-                          globals.dailyWorkoutPlan = null;
-                          _selectedWorkouts = <ScheduledWorkout>[];
-                        });
-                      }
-                    : null,
               ),
             ),
           ),
@@ -553,17 +547,6 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
               ),
               muscleVisualization: MuscleVisualization(workout: entry.$2),
               onOpenTechnique: () => _openWorkout(entry.$2),
-              onReset: entry.$1 == 0 && plan.workouts.every(canResetDailyPlan)
-                  ? () async {
-                      await deleteDailyWorkoutPlan();
-                      if (!mounted) return;
-                      setState(() {
-                        globals.dailyWorkoutPlan = null;
-                        _selectedWorkouts = <ScheduledWorkout>[];
-                        _showSpinExperience = false;
-                      });
-                    }
-                  : null,
             ),
           ),
         ),
@@ -594,6 +577,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
 
     return _pageShell(
       streak: streak,
+      isCompleted: true,
       children: <Widget>[
         CompletedWorkoutHero(
           workouts: plan.workouts,
@@ -873,7 +857,7 @@ class _DailySpinPanel extends StatelessWidget {
             ],
           ),
           Text(
-            'Bereit für Deine Tagesaufgabe? Wir kombinieren Übung, Intensität und Umfang passend zu Deinem Level.',
+            'Bist du bereit? Wir kombinieren Übung, Intensität und Umfang passend zu Deinem Level.',
             style: TextStyle(
               color: Colors.white.withOpacity(0.58),
               height: 1.4,

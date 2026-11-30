@@ -99,7 +99,7 @@ class _YoutubeConsentDialogState extends State<YoutubeConsentDialog> {
                   ),
                   const SizedBox(height: 10),
                   const Text(
-                    'Möchtest Du Videos automatisch starten oder jedes Video einzeln freigeben?',
+                    'Möchtest Du YouTube-Videos immer erlauben oder jedes Video einzeln freigeben?',
                     style: TextStyle(
                       color: Colors.white,
                       height: 1.4,

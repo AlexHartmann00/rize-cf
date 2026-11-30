@@ -65,7 +65,7 @@ class WorkoutDetailsPage extends StatelessWidget {
                       if (workout.usedMuscleGroups.isNotEmpty) ...<Widget>[
                         const SizedBox(height: 14),
                         WorkoutDetailsSection(
-                          title: 'Trainierte Muskelgruppen',
+                          title: 'Beanspruchte Muskeln',
                           subtitle:
                               'Rot ist der Hauptfokus, Orange zeigt weitere beteiligte Bereiche.',
                           icon: Icons.accessibility_new_rounded,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:rize/helpers/screen_awake_service.dart';
+import 'package:rize/helpers/video_preferences.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import 'package:rize/widgets/youtube_consent.dart';
@@ -63,16 +64,23 @@ class _YoutubeVideoState extends State<_YoutubePlayer>
   @override
   void initState() {
     super.initState();
-    _controller = YoutubePlayerController(
+    _controller = YoutubePlayerController.fromVideoId(
+      videoId: widget.videoId,
+      autoPlay: videoAutoplay.value,
       params: const YoutubePlayerParams(
         showFullscreenButton: true,
         mute: false,
         playsInline: true,
         interfaceLanguage: 'de',
       ),
-    )..loadVideoById(videoId: widget.videoId);
+    );
+    videoAutoplay.addListener(_onAutoplayChanged);
     _playerSubscription = _controller.stream.listen(_handlePlayerValue);
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  void _onAutoplayChanged() {
+    if (!videoAutoplay.value) unawaited(_controller.pauseVideo());
   }
 
   void _handlePlayerValue(YoutubePlayerValue value) {
@@ -91,6 +99,7 @@ class _YoutubeVideoState extends State<_YoutubePlayer>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    videoAutoplay.removeListener(_onAutoplayChanged);
     _playerSubscription.cancel();
     _screenAwake.dispose();
     _controller.close();

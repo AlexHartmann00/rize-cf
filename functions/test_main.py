@@ -82,6 +82,38 @@ class HttpFunctionStartupTest(unittest.TestCase):
             self.main.send_streak_reminders.__wrapped__(Mock())
         send.assert_not_called()
 
+    def test_daily_task_and_streak_reminders_use_their_own_copy(self):
+        from datetime import datetime
+
+        db = Mock()
+        user = Mock(id="user")
+        user.to_dict.return_value = {"spinReminderTime": "08:00", "fcmToken": "token"}
+        db.collection.return_value.stream.return_value = [user]
+        yesterday = self._workout("yesterday", True)
+        with patch.object(self.main, "get_db", return_value=db), patch.object(
+            self.main, "datetime"
+        ) as clock, patch.object(
+            self.main, "workouts_for_day", side_effect=[[], [], [yesterday]]
+        ), patch.object(self.main.messaging, "send") as send:
+            clock.now.return_value = datetime(2026, 11, 20, 8, tzinfo=self.main.TZ)
+            self.main.send_spin_reminders.__wrapped__(Mock())
+            clock.now.return_value = datetime(2026, 11, 20, 16, 30, tzinfo=self.main.TZ)
+            self.main.send_streak_reminders.__wrapped__(Mock())
+
+        self.assertEqual(send.call_count, 2)
+        daily, streak = [call.args[0].notification for call in send.call_args_list]
+        self.assertEqual(daily.title, "Coach Flo hier")
+        self.assertEqual(
+            daily.body,
+            "Was ziehst du heute? Dreh die Walze, den Rest zeig ich dir.",
+        )
+        self.assertEqual(streak.title, "Coach Flo hier")
+        self.assertEqual(
+            streak.body,
+            "Ein kurzer Impuls reicht und deine Serie geht weiter. "
+            "Dreh die Walze, ich zeig dir, wie's geht.",
+        )
+
     def test_http_wrappers_start_and_validate_requests(self):
         checkout_response = self.app.test_client().get("/")
 
@@ -264,7 +296,7 @@ class HttpFunctionStartupTest(unittest.TestCase):
                     inspect.unwrap(self.main.on_workout_written)(event)
                     writes = transaction.set.call_args_list
                     self.assertEqual(len(writes), 2)
-                    reward = .034 * .5 / 1.2
+                    reward = .5 * .034 * .5 / 1.2
                     self.assertAlmostEqual(writes[0].args[1]["intensityScore"], .3 + reward)
                     self.assertAlmostEqual(writes[1].args[1]["delta"], reward)
                     self.assertEqual(writes[1].args[1]["impactScore"], .3)
@@ -298,7 +330,7 @@ class HttpFunctionStartupTest(unittest.TestCase):
                     inspect.unwrap(self.main.on_workout_written)(event)
                 writes = db.transaction.return_value.set.call_args_list
                 self.assertAlmostEqual(writes[0].args[1]["intensityScore"],
-                                       .5 + .014 * rounds / 1.2 / (5 ** .5))
+                                       .5 + .5 * .014 * rounds / 1.2 / (5 ** .5))
                 self.assertEqual(writes[1].args[1]["planExerciseCount"], 5)
                 if stored_count is None:
                     collection.where.assert_called_once_with("planId", "==", "plan")

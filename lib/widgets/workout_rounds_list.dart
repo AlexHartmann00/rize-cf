@@ -150,9 +150,7 @@ class _RoundTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool completed = step.completedUnits >= step.plannedUnits;
-    final String target = workout.workoutType == WorkoutType.dynamic
-        ? '${(workout.baseReps ?? 0) * workout.intensityFactor} Wiederholungen'
-        : '${(workout.baseSeconds ?? 0) * workout.intensityFactor} Sekunden';
+    final String target = workout.durationString;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 220),

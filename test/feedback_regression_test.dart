@@ -11,14 +11,22 @@ import 'package:rize/widgets/muscle_visualizer.dart';
 import 'package:rize/widgets/progress_overview_widgets.dart';
 
 void main() {
-  test('nighttime motivation reflects the available daily impulse', () {
-    for (final hour in [0, 3, 5]) {
+  test('home motivation uses the time of day until the task is finished', () {
+    const messagesByHour = {
+      0: 'Neuer Tag, neuer Impuls du bestimmst wann.',
+      5: 'Neuer Tag, neuer Impuls du bestimmst wann.',
+      6: 'Starte bewegt in den Tag, Dein Körper wird es Dir danken.',
+      11: 'Ein kurzer Impuls reicht, um heute etwas für Dich zu tun.',
+      17: 'Der Tag ist noch nicht vorbei. Zeit für Deinen starken Abschluss.',
+    };
+    for (final entry in messagesByHour.entries) {
+      final now = DateTime(2026, 10, 1, entry.key);
+      expect(dailyMotivation(now), entry.value);
       expect(
-        dailyMotivation(DateTime(2026, 10, 1, hour)),
-        'Dein neuer Impuls ist freigeschaltet. Jetzt oder nach dem Aufstehen – er läuft dir nicht weg.',
+        dailyMotivation(now, isCompleted: true),
+        'Zeit, den Erfolg wirken zu lassen.',
       );
     }
-    expect(dailyMotivation(DateTime(2026, 10, 1, 6)), contains('Starte'));
   });
 
   testWidgets('all muscle labels fit on a narrow technique card', (tester) async {

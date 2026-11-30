@@ -15,10 +15,10 @@ class WorkoutProgressTest(unittest.TestCase):
                 with self.subTest(kind=kind, actual=actual):
                     value = workout_completion_ratio(self.workout(actual, kind))
                     self.assertEqual(value, ratio)
-                    self.assertAlmostEqual(scaled_completion_delta(.3, .6, value), .034 * ratio)
+                    self.assertAlmostEqual(scaled_completion_delta(.3, .6, value), .017 * ratio)
 
     def test_minimum_reward_is_also_scaled(self):
-        self.assertEqual(scaled_completion_delta(.8, .2, .1), .0004)
+        self.assertEqual(scaled_completion_delta(.8, .2, .1), .0002)
         self.assertEqual(scaled_completion_delta(.8, .2, 0), 0)
 
     def test_five_exercises_have_square_root_growth(self):
@@ -54,14 +54,14 @@ class WorkoutProgressTest(unittest.TestCase):
         self.assertEqual(workout_completion_ratio(data), .5)
         self.assertEqual(workout_completion_ratio({'schedule': []}), 0)
 
-    def test_two_of_eighteen_do_not_receive_full_125_point_reward(self):
+    def test_two_of_eighteen_receive_halved_proportional_reward(self):
         data = self.workout(2, target=18)
         ratio = workout_completion_ratio(data)
         full_points = scaled_completion_delta(0, .11, 1) / 1.2 * 100
         partial_points = scaled_completion_delta(0, .11, ratio) / 1.2 * 100
-        self.assertAlmostEqual(full_points, 1.25)
-        self.assertAlmostEqual(partial_points, 1.25 * 2 / 18)
-        self.assertEqual(round(partial_points, 2), .14)
+        self.assertAlmostEqual(full_points, .625)
+        self.assertAlmostEqual(partial_points, .625 * 2 / 18)
+        self.assertEqual(round(partial_points, 2), .07)
 
 if __name__ == '__main__':
     unittest.main()

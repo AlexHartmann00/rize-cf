@@ -14,13 +14,8 @@ enum WorkoutExecutionPhase {
 
 enum WorkoutExecutionSide { left, right }
 
-int workoutTargetValue(ScheduledWorkout workout) {
-  if (workout.workoutType == WorkoutType.dynamic) {
-    return (workout.baseReps ?? 0) * workout.intensityFactor;
-  }
-
-  return (workout.baseSeconds ?? 0) * workout.intensityFactor;
-}
+int workoutTargetValue(ScheduledWorkout workout) =>
+    workout.targetForIntensity(workout.intensityFactor);
 
 String workoutTargetLabel(ScheduledWorkout workout) {
   return workout.workoutType == WorkoutType.dynamic

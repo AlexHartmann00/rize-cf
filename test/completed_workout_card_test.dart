@@ -142,7 +142,7 @@ void main() {
         'Starte bewegt in den Tag.',
         '0',
       ]);
-      expect(find.text('Impuls erledigt'), findsOneWidget);
+      expect(find.text('Impuls gesetzt'), findsOneWidget);
       expect(find.text('TAGESAUFGABE'), findsOneWidget);
       expect(find.text('50 % des Tagesziels geschafft'), findsOneWidget);
       for (final old in [

@@ -249,26 +249,6 @@ int _compareDailyPlanWorkouts(ScheduledWorkout first, ScheduledWorkout second) {
   return (first.historyId ?? '').compareTo(second.historyId ?? '');
 }
 
-Future<void> deleteDailyWorkoutPlan() async {
-  print('FB usage: Deleting workout plan');
-  String userId = authServiceNotifier.value.currentUser?.uid ?? '';
-
-  final String dayKey = DateFormat('yyyy-MM-dd').format(DateTime.now());
-  final history = FirebaseFirestore.instance
-      .collection('users')
-      .doc(userId)
-      .collection('workoutHistory');
-  final snapshot = await history.where('dayKey', isEqualTo: dayKey).get();
-  final batch = FirebaseFirestore.instance.batch();
-  for (final doc in snapshot.docs) {
-    final workout = ScheduledWorkout.fromJson(doc.data());
-    if (!workout.isCompleted) batch.delete(doc.reference);
-  }
-  final legacy = await history.doc(dayKey).get();
-  if (legacy.exists) batch.delete(legacy.reference);
-  await batch.commit();
-}
-
 Future<void> updateSpinReminderTime(Time? newTime) async {
   print('FB usage: Updating spin reminder time');
   String userId = authServiceNotifier.value.currentUser?.uid ?? '';

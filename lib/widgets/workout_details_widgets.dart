@@ -328,7 +328,7 @@ class WorkoutDetailsBottomAction extends StatelessWidget {
         ),
         label: Text(
           isCompleted
-              ? 'IMPULS ERLEDIGT'
+              ? 'IMPULS GESETZT'
               : canStart
               ? 'IMPULS STARTEN'
               : 'AUS DER TAGESPLANUNG STARTEN',

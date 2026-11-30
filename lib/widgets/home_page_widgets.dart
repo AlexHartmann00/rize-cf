@@ -103,7 +103,7 @@ class CoachFloManifestoCard extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
-            'Das Geheimnis des Erfolgs ist anzufangen.',
+            'Das Geheimnis des Erfolgs ist anzufangen',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w900,
@@ -113,7 +113,7 @@ class CoachFloManifestoCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Deine Tagesaufgabe passt sich Deinem Niveau und Deinem Alltag an. '
+            'Deine Tagesaufgabe passt sich deinem Level und deinem Alltag an. '
             'Heute zählt nicht perfekt – heute zählt gemacht.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: Colors.white.withOpacity(0.68),
@@ -183,7 +183,7 @@ class DailySpinHero extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               Text(
-                'Deine Tagesaufgabe',
+                'Dein Impuls für heute',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w900,
@@ -192,7 +192,7 @@ class DailySpinHero extends StatelessWidget {
               ),
               const SizedBox(height: 7),
               Text(
-                'Eine passende Aufgabe, Deine Intensität und ein klarer Impuls für heute.',
+                'Passend zu deinem Level, in deiner Intensität.',
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: Colors.white.withOpacity(0.78),
                   height: 1.4,
@@ -318,7 +318,6 @@ class DailyWorkoutCard extends StatelessWidget {
     required this.schedule,
     required this.muscleVisualization,
     this.eyebrow = 'DEINE TAGESAUFGABE HEUTE',
-    this.onReset,
   });
 
   final ScheduledWorkout workout;
@@ -327,7 +326,6 @@ class DailyWorkoutCard extends StatelessWidget {
   final Widget schedule;
   final Widget muscleVisualization;
   final String eyebrow;
-  final VoidCallback? onReset;
 
   @override
   Widget build(BuildContext context) {
@@ -406,32 +404,21 @@ class DailyWorkoutCard extends StatelessWidget {
           const SizedBox(height: 12),
           muscleVisualization,
           const SizedBox(height: 12),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: onOpenTechnique,
-                  icon: const Icon(Icons.play_circle_outline_rounded),
-                  label: const Text('Technik ansehen'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: rizeBlue,
-                    minimumSize: const Size(0, 50),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onOpenTechnique,
+              icon: const Icon(Icons.play_circle_outline_rounded),
+              label: const Text('Technik ansehen'),
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: rizeBlue,
+                minimumSize: const Size(0, 50),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
                 ),
               ),
-              if (onReset != null) ...<Widget>[
-                const SizedBox(width: 10),
-                IconButton.filledTonal(
-                  tooltip: 'Impuls neu wählen',
-                  onPressed: onReset,
-                  icon: const Icon(Icons.refresh_rounded),
-                ),
-              ],
-            ],
+            ),
           ),
         ],
       ),
@@ -551,7 +538,7 @@ class _CompletedWorkoutHeroState extends State<CompletedWorkoutHero> {
           ),
           const SizedBox(height: 22),
           Text(
-            'Impuls erledigt',
+            'Impuls gesetzt',
             style: const TextStyle(
               color: Colors.white,
               fontSize: 27,

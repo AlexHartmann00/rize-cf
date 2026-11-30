@@ -283,7 +283,7 @@ class _ProUpgradeSheetState extends State<_ProUpgradeSheet> {
               ),
               const SizedBox(height: 9),
               const Text(
-                'Mit RIZE Pro greift jede Tagesaufgabe auf die vollständige Übungsbibliothek zu.',
+                'Mit RIZE Pro greift jede Tagesaufgabe auf die vollständige Bibliothek zu.',
                 style: TextStyle(color: Colors.white60, height: 1.45),
               ),
               const SizedBox(height: 18),
@@ -332,7 +332,7 @@ class _ProUpgradeSheetState extends State<_ProUpgradeSheet> {
               ),
               const _Benefit(
                 icon: Icons.lock_open_rounded,
-                text: 'Vollständige Impulsbibliothek',
+                text: 'Vollständige Bibliothek',
               ),
               const _Benefit(
                 icon: Icons.auto_awesome_rounded,

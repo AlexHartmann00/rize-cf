@@ -39,6 +39,7 @@ import 'package:flutter/services.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rize/widgets/youtube_consent.dart';
+import 'package:rize/helpers/video_preferences.dart';
 
 //TODO: Daily workout in shared preferences
 // Creation day; workout id; schedule & schedule progress; intensity
@@ -50,6 +51,7 @@ void main() async {
     DeviceOrientation.portraitUp,
   ]);
   await loadYoutubeConsent();
+  await loadVideoPreferences();
   await Firebase.initializeApp();
   authServiceNotifier.value.authStateChanges.listen((user) {
     if (user != null) {

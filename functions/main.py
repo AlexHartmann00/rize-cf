@@ -217,8 +217,7 @@ def compute_completion_delta(
 ) -> float:
     """
     Increase rule:
-      delta = 0.004 + 0.1 * (impactScore - currentScore)
-      if impactScore > currentScore, otherwise 0.004.
+      delta = 0.5 * (0.004 + 0.1 * max(0, impactScore - currentScore)).
     """
     return scaled_completion_delta(current_score, impact_score, 1.0)
 
@@ -289,11 +288,8 @@ def build_spin_reminder_message(
     return messaging.Message(
         token=fcm_token,
         notification=messaging.Notification(
-            title="Zeit für Deine Tagesaufgabe",
-            body=(
-                "Deine heutige Tagesaufgabe wartet auf Dich. "
-                "Ein kurzer Impuls reicht."
-            ),
+            title="Coach Flo hier",
+            body="Was ziehst du heute? Dreh die Walze, den Rest zeig ich dir.",
         ),
         data={
             "type": "daily_task_reminder",
@@ -808,8 +804,11 @@ def send_streak_reminders(event: scheduler_fn.ScheduledEvent) -> None:
         message = messaging.Message(
             token=token.strip(),
             notification=messaging.Notification(
-                title="Deine Serie wartet auf Dich 🔥",
-                body="Eine kurze Tagesaufgabe hält Deinen Lauf am Leben.",
+                title="Coach Flo hier",
+                body=(
+                    "Ein kurzer Impuls reicht und deine Serie geht weiter. "
+                    "Dreh die Walze, ich zeig dir, wie's geht."
+                ),
             ),
             data={"type": "streak_reminder", "date": today_id, "route": "/home"},
         )

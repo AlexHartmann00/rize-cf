@@ -206,11 +206,9 @@ class _MilestoneOverviewCardState extends State<MilestoneOverviewCard> {
     final List<MilestoneState> states = buildMilestoneStates(
       widget.history,
     ).where((state) => state.definition.category == _category).toList();
-    states.sort((a, b) {
-      if (a.reached != b.reached) return a.reached ? -1 : 1;
-      return b.progress.compareTo(a.progress);
-    });
-    final List<MilestoneState> preview = states.take(3).toList();
+    final open = states.where((state) => !state.reached).toList()
+      ..sort((a, b) => b.progress.compareTo(a.progress));
+    final preview = open.take(3);
 
     return Container(
       padding: const EdgeInsets.all(17),
@@ -260,9 +258,17 @@ class _MilestoneOverviewCardState extends State<MilestoneOverviewCard> {
                 setState(() => _category = value.first),
           ),
           const SizedBox(height: 14),
+          if (preview.isEmpty)
+            const Text(
+              'Alle Meilensteine erreicht.',
+              style: TextStyle(color: Colors.white70),
+            ),
           ...preview.map((state) => _MilestoneProgressRow(state: state)),
           TextButton(
-            onPressed: () => _showAll(context, states),
+            onPressed: () => _showAll(context, [
+              ...states.where((state) => state.reached),
+              ...open,
+            ]),
             child: const Text('ALLE MEILENSTEINE ANSEHEN'),
           ),
         ],
@@ -383,12 +389,13 @@ class _MilestoneProgressRow extends StatelessWidget {
   ) {
     return showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: const Color(0xFF102F55),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       builder: (context) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
           child: Column(
             mainAxisSize: MainAxisSize.min,

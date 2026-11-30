@@ -15,7 +15,15 @@ enum MilestoneMetric {
   rounds,
   activeDays,
   muscleGroups,
+  completedTaskDays,
+  successfulWeeks,
+  repeatedExercises,
+  comebackDays,
 }
+
+const _comebackTarget = 3;
+const _comebackPauseDays = 7;
+const _comebackWindowDays = 7;
 
 class MilestoneDefinition {
   const MilestoneDefinition({
@@ -63,9 +71,15 @@ class MilestoneState {
       case MilestoneMetric.repetitions:
         return '$current / ${definition.target} Wdh.';
       case MilestoneMetric.activeDays:
+      case MilestoneMetric.completedTaskDays:
+      case MilestoneMetric.comebackDays:
         return '$current / ${definition.target} Tage';
       case MilestoneMetric.muscleGroups:
         return '$current / ${definition.target} Gruppen';
+      case MilestoneMetric.successfulWeeks:
+        return '$current / ${definition.target} Wochen';
+      case MilestoneMetric.repeatedExercises:
+        return '$current / ${definition.target} Übungen';
       default:
         return '$current / ${definition.target}';
     }
@@ -101,6 +115,14 @@ class MilestoneState {
         return 'Runden sind kleine abgeschlossene Siege – kurz, konkret und ehrlich.';
       case MilestoneMetric.workouts:
         return 'Jede Tagesaufgabe ist ein gesetzter Impuls. Aus Impulsen wird Routine.';
+      case MilestoneMetric.completedTaskDays:
+        return 'Pro Kalendertag zählt eine vollständig abgeschlossene Tagesaufgabe.';
+      case MilestoneMetric.successfulWeeks:
+        return 'Eine Woche zählt, sobald Du an drei Tagen von Montag bis Sonntag eine Tagesaufgabe abgeschlossen hast. Die Wochen dürfen auseinanderliegen.';
+      case MilestoneMetric.repeatedExercises:
+        return 'Eine Übung zählt, sobald Du sie an zwei verschiedenen Tagen abgeschlossen hast.';
+      case MilestoneMetric.comebackDays:
+        return 'Nach mindestens sieben trainingsfreien Tagen hast Du ab dem Wiedereinstieg sieben Tage Zeit für drei abgeschlossene Tagesaufgaben.';
     }
   }
 }
@@ -533,6 +555,116 @@ const List<MilestoneDefinition> milestoneDefinitions = <MilestoneDefinition>[
     title: '50 starke Momente',
     message: '50 Impulse. Deine Routine trägt Dich.',
   ),
+  MilestoneDefinition(
+    id: 'task_days_100',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.completedTaskDays,
+    target: 100,
+    emoji: '💯',
+    title: '100 Tage für Dich',
+    description: 'Schließe an 100 verschiedenen Tagen eine Tagesaufgabe ab.',
+    message: 'An 100 Tagen hast Du Dir Zeit für Bewegung genommen.',
+  ),
+  MilestoneDefinition(
+    id: 'task_days_250',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.completedTaskDays,
+    target: 250,
+    emoji: '🎯',
+    title: '250 Impulse gesetzt',
+    description: 'Schließe an 250 verschiedenen Tagen eine Tagesaufgabe ab.',
+    message:
+        '250 Tage mit einer abgeschlossenen Tagesaufgabe. Bewegung hat einen festen Platz in Deinem Alltag.',
+  ),
+  MilestoneDefinition(
+    id: 'task_days_500',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.completedTaskDays,
+    target: 500,
+    emoji: '🏆',
+    title: '500 Tage in Bewegung',
+    description: 'Schließe an 500 verschiedenen Tagen eine Tagesaufgabe ab.',
+    message:
+        'Du hast an 500 Tagen eine Tagesaufgabe abgeschlossen. Schau, was über die Zeit zusammengekommen ist.',
+  ),
+  MilestoneDefinition(
+    id: 'successful_weeks_4',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.successfulWeeks,
+    target: 4,
+    emoji: '📅',
+    title: 'Vier starke Wochen',
+    description: 'Sammle vier erfolgreiche Wochen.',
+    message:
+        'In vier Wochen hast Du an jeweils mindestens drei Tagen Deine Tagesaufgabe abgeschlossen.',
+  ),
+  MilestoneDefinition(
+    id: 'successful_weeks_12',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.successfulWeeks,
+    target: 12,
+    emoji: '🗓️',
+    title: '12 Wochen im Rhythmus',
+    description: 'Sammle zwölf erfolgreiche Wochen.',
+    message:
+        'Zwölf erfolgreiche Wochen. Du hast einen Rhythmus gefunden, der in Deinen Alltag passt.',
+  ),
+  MilestoneDefinition(
+    id: 'successful_weeks_26',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.successfulWeeks,
+    target: 26,
+    emoji: '🧭',
+    title: '26 Wochen drangeblieben',
+    description: 'Sammle 26 erfolgreiche Wochen.',
+    message:
+        '26 erfolgreiche Wochen ergeben zusammen ein halbes Jahr regelmäßiger Bewegung.',
+  ),
+  MilestoneDefinition(
+    id: 'successful_weeks_52',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.successfulWeeks,
+    target: 52,
+    emoji: '🏅',
+    title: '52 Wochen voller Bewegung',
+    description: 'Sammle 52 erfolgreiche Wochen.',
+    message:
+        'Du hast 52 erfolgreiche Wochen gesammelt. Das entspricht einem ganzen Jahr mit mindestens drei Bewegungstagen pro Woche.',
+  ),
+  MilestoneDefinition(
+    id: 'repeated_exercises_5',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.repeatedExercises,
+    target: 5,
+    emoji: '🧩',
+    title: 'Fünf Übungen im Repertoire',
+    description: 'Baue Dir ein Repertoire aus fünf verschiedenen Übungen auf.',
+    message:
+        'Fünf verschiedene Übungen hast Du wiederholt. Dein Training wird vielseitiger.',
+  ),
+  MilestoneDefinition(
+    id: 'repeated_exercises_10',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.repeatedExercises,
+    target: 10,
+    emoji: '🌈',
+    title: 'Zehn Übungen im Repertoire',
+    description: 'Baue Dir ein Repertoire aus zehn verschiedenen Übungen auf.',
+    message:
+        'Du hast zehn verschiedene Übungen an mehreren Tagen abgeschlossen. Damit bringst Du Abwechslung in Dein Training.',
+  ),
+  MilestoneDefinition(
+    id: 'comeback_3_days',
+    category: MilestoneCategory.career,
+    metric: MilestoneMetric.comebackDays,
+    target: _comebackTarget,
+    emoji: '🔄',
+    title: 'Zurück im Rhythmus',
+    description:
+        'Schließe nach einer Trainingspause wieder regelmäßig Tagesaufgaben ab.',
+    message:
+        'Nach Deiner Pause hast Du innerhalb einer Woche drei Tagesaufgaben abgeschlossen. Schön, dass Du wieder dabei bist.',
+  ),
 ];
 
 Future<List<MilestoneState>> evaluateMilestonesForCelebration({
@@ -628,6 +760,7 @@ List<MilestoneState> milestonesReachedByCompletion(
   ScheduledWorkout previous,
   ScheduledWorkout completed,
 ) {
+  final now = DateTime.now();
   final others = history
       .where(
         (workout) => completed.historyId != null
@@ -635,11 +768,14 @@ List<MilestoneState> milestonesReachedByCompletion(
             : !identical(workout, completed),
       )
       .toList();
+  final previousStates = buildMilestoneStates([
+    ...others,
+    previous,
+  ], referenceTime: now);
   final before = {
-    for (final state in buildMilestoneStates([...others, previous]))
-      state.storageId: state.reached,
+    for (final state in previousStates) state.storageId: state.reached,
   };
-  return buildMilestoneStates([...others, completed])
+  return buildMilestoneStates([...others, completed], referenceTime: now)
       .where((state) => state.reached && before[state.storageId] != true)
       .toList(growable: false);
 }
@@ -665,11 +801,14 @@ List<MilestoneState> buildMilestoneStates(
   final DateTime now = referenceTime ?? DateTime.now();
   final DateTime weekStart = _startOfWeek(now);
   final DateTime monthStart = DateTime(now.year, now.month);
-  final _MilestoneSummary career = _summarize(history);
-  final _MilestoneSummary week = _summarize(
+  final career = {
+    ..._summarize(history),
+    ..._summarizeCareerGoals(history, now),
+  };
+  final week = _summarize(
     history.where((workout) => _isOnOrAfter(workout.scheduledDay, weekStart)),
   );
-  final _MilestoneSummary month = _summarize(
+  final month = _summarize(
     history.where((workout) => _isOnOrAfter(workout.scheduledDay, monthStart)),
   );
   final String weekKey = _dateKey(weekStart);
@@ -677,7 +816,7 @@ List<MilestoneState> buildMilestoneStates(
 
   return milestoneDefinitions
       .map((definition) {
-        final _MilestoneSummary summary = switch (definition.category) {
+        final summary = switch (definition.category) {
           MilestoneCategory.career => career,
           MilestoneCategory.weekly => week,
           MilestoneCategory.monthly => month,
@@ -694,7 +833,7 @@ List<MilestoneState> buildMilestoneStates(
         };
         return MilestoneState(
           definition: definition,
-          current: summary.valueFor(definition.metric),
+          current: summary[definition.metric]!,
           storageId: '${definition.id}$suffix',
           periodLabel: periodLabel,
         );
@@ -702,37 +841,7 @@ List<MilestoneState> buildMilestoneStates(
       .toList(growable: false);
 }
 
-class _MilestoneSummary {
-  const _MilestoneSummary({
-    required this.workouts,
-    required this.streak,
-    required this.repetitions,
-    required this.holdSeconds,
-    required this.rounds,
-    required this.activeDays,
-    required this.muscleGroups,
-  });
-
-  final int workouts;
-  final int streak;
-  final int repetitions;
-  final int holdSeconds;
-  final int rounds;
-  final int activeDays;
-  final int muscleGroups;
-
-  int valueFor(MilestoneMetric metric) => switch (metric) {
-    MilestoneMetric.workouts => workouts,
-    MilestoneMetric.streak => streak,
-    MilestoneMetric.repetitions => repetitions,
-    MilestoneMetric.holdSeconds => holdSeconds,
-    MilestoneMetric.rounds => rounds,
-    MilestoneMetric.activeDays => activeDays,
-    MilestoneMetric.muscleGroups => muscleGroups,
-  };
-}
-
-_MilestoneSummary _summarize(Iterable<ScheduledWorkout> workouts) {
+Map<MilestoneMetric, int> _summarize(Iterable<ScheduledWorkout> workouts) {
   int completedWorkouts = 0;
   int repetitions = 0;
   int holdSeconds = 0;
@@ -768,15 +877,118 @@ _MilestoneSummary _summarize(Iterable<ScheduledWorkout> workouts) {
     }
   }
 
-  return _MilestoneSummary(
-    workouts: completedWorkouts,
-    streak: _bestStreak(activeDays),
-    repetitions: repetitions,
-    holdSeconds: holdSeconds,
-    rounds: rounds,
-    activeDays: activeDays.length,
-    muscleGroups: muscles.length,
-  );
+  return {
+    MilestoneMetric.workouts: completedWorkouts,
+    MilestoneMetric.streak: _bestStreak(activeDays),
+    MilestoneMetric.repetitions: repetitions,
+    MilestoneMetric.holdSeconds: holdSeconds,
+    MilestoneMetric.rounds: rounds,
+    MilestoneMetric.activeDays: activeDays.length,
+    MilestoneMetric.muscleGroups: muscles.length,
+  };
+}
+
+Map<MilestoneMetric, int> _summarizeCareerGoals(
+  List<ScheduledWorkout> history,
+  DateTime now,
+) {
+  final today = _calendarDay(now);
+  final plans = <(DateTime, String), List<ScheduledWorkout>>{};
+  final completedTaskDays = <DateTime>{};
+  final daysByExercise = <String, Set<DateTime>>{};
+  final trainingDays = <DateTime>{};
+
+  for (final workout in history) {
+    final date = workout.scheduledDay;
+    if (date == null) continue;
+    final day = _calendarDay(date);
+    if (day.isAfter(today)) continue;
+
+    if (workout.schedule.any(
+      (step) => (step.actualValue ?? step.completedUnits) > 0,
+    )) {
+      trainingDays.add(day);
+    }
+
+    final completed = _isCompletedExercise(workout);
+    if (completed) {
+      daysByExercise.putIfAbsent(workout.id, () => <DateTime>{}).add(day);
+    }
+
+    final planId = workout.planId;
+    if (planId == null || planId.isEmpty) {
+      // Older entries store one exercise per daily task.
+      if (completed) completedTaskDays.add(day);
+    } else {
+      plans.putIfAbsent((day, planId), () => <ScheduledWorkout>[]).add(workout);
+    }
+  }
+
+  for (final plan in plans.entries) {
+    final exercises = plan.value;
+    if (exercises.every(
+      (workout) =>
+          exercises.length >= (workout.planExerciseCount ?? 1) &&
+          _isCompletedExercise(workout),
+    )) {
+      completedTaskDays.add(plan.key.$1);
+    }
+  }
+
+  final daysPerWeek = <DateTime, int>{};
+  for (final day in completedTaskDays) {
+    final monday = day.subtract(Duration(days: day.weekday - DateTime.monday));
+    daysPerWeek.update(monday, (days) => days + 1, ifAbsent: () => 1);
+  }
+  trainingDays.addAll(completedTaskDays);
+
+  return {
+    MilestoneMetric.completedTaskDays: completedTaskDays.length,
+    MilestoneMetric.successfulWeeks: daysPerWeek.values
+        .where((days) => days >= 3)
+        .length,
+    MilestoneMetric.repeatedExercises: daysByExercise.values
+        .where((days) => days.length >= 2)
+        .length,
+    MilestoneMetric.comebackDays: _comebackProgress(
+      trainingDays,
+      completedTaskDays,
+      today,
+    ),
+  };
+}
+
+bool _isCompletedExercise(ScheduledWorkout workout) =>
+    workout.isCompleted &&
+    workout.schedule.any((step) => step.completedUnits > 0);
+
+int _comebackProgress(
+  Set<DateTime> trainingDays,
+  Set<DateTime> completedTaskDays,
+  DateTime today,
+) {
+  final days = trainingDays.toList()..sort();
+  DateTime? previousDay;
+  DateTime? comebackStart;
+  int completedInWindow = 0;
+  for (final day in days) {
+    if (previousDay != null &&
+        day.difference(previousDay).inDays > _comebackPauseDays) {
+      comebackStart = day;
+      completedInWindow = 0;
+    }
+    if (comebackStart != null &&
+        day.difference(comebackStart).inDays < _comebackWindowDays &&
+        completedTaskDays.contains(day)) {
+      completedInWindow++;
+      if (completedInWindow == _comebackTarget) return _comebackTarget;
+    }
+    previousDay = day;
+  }
+  return comebackStart != null &&
+          today.difference(comebackStart).inDays < _comebackWindowDays
+      ? completedInWindow
+      : 0;
 }
 
 int _bestStreak(Set<DateTime> days) {
@@ -798,6 +1010,9 @@ int _bestStreak(Set<DateTime> days) {
 DateTime _startOfWeek(DateTime date) =>
     _day(date).subtract(Duration(days: date.weekday - DateTime.monday));
 DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
+// Store calendar dates in UTC for comparisons across daylight saving changes.
+DateTime _calendarDay(DateTime date) =>
+    DateTime.utc(date.year, date.month, date.day);
 bool _isOnOrAfter(DateTime? value, DateTime start) =>
     value != null && !_day(value).isBefore(start);
 String _dateKey(DateTime date) =>

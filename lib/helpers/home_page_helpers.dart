@@ -57,10 +57,6 @@ bool isDailyPlanActionable(ScheduledWorkout workout) {
   });
 }
 
-bool canResetDailyPlan(ScheduledWorkout workout) {
-  return workout.schedule.every((WorkoutStep step) => step.completedUnits == 0);
-}
-
 int completedScheduleUnits(ScheduledWorkout workout) {
   return workout.schedule.fold<int>(
     0,
@@ -86,17 +82,18 @@ String homeGreeting(String? displayName, DateTime now) {
   return 'Guten Abend, $name';
 }
 
-String dailyMotivation(DateTime now) {
+String dailyMotivation(DateTime now, {bool isCompleted = false}) {
+  if (isCompleted) return 'Zeit, den Erfolg wirken zu lassen.';
   if (now.hour < 6) {
-    return 'Dein neuer Impuls ist freigeschaltet. Jetzt oder nach dem Aufstehen – er läuft dir nicht weg.';
+    return 'Neuer Tag, neuer Impuls du bestimmst wann.';
   }
   if (now.hour < 11) {
-    return 'Starte bewegt in den Tag – Dein Körper wird es Dir danken.';
+    return 'Starte bewegt in den Tag, Dein Körper wird es Dir danken.';
   }
   if (now.hour < 17) {
     return 'Ein kurzer Impuls reicht, um heute etwas für Dich zu tun.';
   }
-  return 'Zeit, Deinen Erfolg wirken zu lassen.';
+  return 'Der Tag ist noch nicht vorbei. Zeit für Deinen starken Abschluss.';
 }
 
 String completedMessage(int streak) {

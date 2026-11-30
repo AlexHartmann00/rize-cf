@@ -131,13 +131,21 @@ class Workout {
 
   String get youtubeVideoId => youtubeVideoIdFromUrl(videoExplanationUrl);
 
-  String get durationString => baseSeconds != null
-      ? '${(baseSeconds ?? 0)} Sekunden'
-      : '${(baseReps ?? 0)} Wiederholungen';
+  /// Target for one side, reduced after intensity scaling for unilateral work.
+  int targetForIntensity(int intensityFactor) {
+    final int base = workoutType == WorkoutType.dynamic
+        ? (baseReps ?? 0)
+        : (baseSeconds ?? 0);
+    return (base * intensityFactor * (isUnilateral ? 0.7 : 1.0)).round();
+  }
 
-  String get durationStringShort => baseSeconds != null
-      ? '${(baseSeconds ?? 0)} Sek.'
-      : '${(baseReps ?? 0)} Wdh.';
+  String get durationString => workoutType == WorkoutType.static
+      ? '${targetForIntensity(1)} Sekunden'
+      : '${targetForIntensity(1)} Wiederholungen';
+
+  String get durationStringShort => workoutType == WorkoutType.static
+      ? '${targetForIntensity(1)} Sek.'
+      : '${targetForIntensity(1)} Wdh.';
 
   ImpactLevel get impactLevel {
     if (impactScore < 0.33) {
@@ -241,13 +249,13 @@ class ScheduledWorkout extends Workout {
            .map((WorkoutStep step) => WorkoutStep.copy(step))
            .toList(growable: false);
 
-  String get durationString => baseSeconds != null
-      ? '${(baseSeconds ?? 0) * intensityFactor} Sekunden'
-      : '${(baseReps ?? 0) * intensityFactor} Wiederholungen';
+  String get durationString => workoutType == WorkoutType.static
+      ? '${targetForIntensity(intensityFactor)} Sekunden'
+      : '${targetForIntensity(intensityFactor)} Wiederholungen';
 
-  String get durationStringShort => baseSeconds != null
-      ? '${(baseSeconds ?? 0) * intensityFactor} Sek.'
-      : '${(baseReps ?? 0) * intensityFactor} Wdh.';
+  String get durationStringShort => workoutType == WorkoutType.static
+      ? '${targetForIntensity(intensityFactor)} Sek.'
+      : '${targetForIntensity(intensityFactor)} Wdh.';
 
   /// Goal attainment is separate from whether a round has been submitted.
   /// Old history entries without actual values retain their round-based credit.
