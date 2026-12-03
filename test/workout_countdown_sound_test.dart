@@ -1,8 +1,72 @@
 import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rize/audio_player.dart';
 import 'package:rize/helpers/workout_countdown_sound.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'iOS uses the silent-aware audio category on every timer start',
+    () async {
+      final previousPlatform = debugDefaultTargetPlatformOverride;
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = previousPlatform);
+      final temp = await Directory.systemTemp.createTemp('rize-timer-test-');
+      addTearDown(() => temp.delete(recursive: true));
+
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      void mock(String name, Future<Object?> Function(MethodCall) handle) {
+        final channel = MethodChannel(name);
+        messenger.setMockMethodCallHandler(channel, handle);
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      }
+
+      final calls = <MethodCall>[];
+      mock('xyz.luan/audioplayers.global', (_) async => null);
+      mock('xyz.luan/audioplayers.global/events', (_) async => null);
+      mock('plugins.flutter.io/path_provider', (_) async => temp.path);
+      mock('xyz.luan/audioplayers', (call) async {
+        calls.add(call);
+        final playerId = call.arguments['playerId'];
+        final events = 'xyz.luan/audioplayers/events/$playerId';
+        if (call.method == 'create') mock(events, (_) async => null);
+        final event = switch (call.method) {
+          'setSourceUrl' => {'event': 'audio.onPrepared', 'value': true},
+          'seek' => {'event': 'audio.onSeekComplete'},
+          _ => null,
+        };
+        if (event != null) {
+          await messenger.handlePlatformMessage(
+            events,
+            const StandardMethodCodec().encodeSuccessEnvelope(event),
+            (_) {},
+          );
+        }
+        return null;
+      });
+
+      for (final position in [Duration.zero, const Duration(seconds: 1)]) {
+        calls.clear();
+        await playTimerSound(position: position);
+        final config = calls.singleWhere(
+          (call) => call.method == 'setAudioContext',
+        );
+        expect(config.arguments['category'], 'ambient');
+        expect(
+          calls.map((call) => call.method),
+          containsAllInOrder(['setAudioContext', 'resume']),
+        );
+        await stopTimerSound();
+      }
+    },
+  );
+
   test('plays only during the last three seconds and stops at zero', () async {
     final events = <String>[];
     final sound = WorkoutCountdownSound(

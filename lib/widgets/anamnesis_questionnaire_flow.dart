@@ -6,9 +6,14 @@ import 'package:rize/helpers/rize_style_helpers.dart';
 import 'package:rize/types/anamnesis.dart';
 
 class AnamnesisQuestionnaireFlow extends StatefulWidget {
-  const AnamnesisQuestionnaireFlow({super.key, required this.questionnaire});
+  const AnamnesisQuestionnaireFlow({
+    super.key,
+    required this.questionnaire,
+    required this.userId,
+  });
 
   final AnamnesisQuestionnaire questionnaire;
+  final String userId;
 
   @override
   State<AnamnesisQuestionnaireFlow> createState() =>
@@ -54,7 +59,10 @@ class _AnamnesisQuestionnaireFlowState
 
     setState(() => _saving = true);
     try {
-      await saveAnamnesisResponse(widget.questionnaire);
+      await saveAnamnesisResponse(
+        widget.questionnaire,
+        expectedUserId: widget.userId,
+      );
       if (mounted) Navigator.pop(context, true);
     } catch (_) {
       if (!mounted) return;

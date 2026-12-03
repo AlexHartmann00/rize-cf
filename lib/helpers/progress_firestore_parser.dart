@@ -45,53 +45,72 @@ List<WorkoutDayEntry> parseWorkoutHistory(
   return entries;
 }
 
-Map<DateTime, double> parseScoreHistory(
-  Iterable<QueryDocumentSnapshot<Map<String, Object?>>> documents,
-) {
-  final Map<DateTime, _ScoreRecord> latestByDay = <DateTime, _ScoreRecord>{};
+const anamnesisScoreEventType = 'anamnesis';
 
-  for (final QueryDocumentSnapshot<Map<String, Object?>> document
-      in documents) {
-    final Map<String, Object?> data = document.data();
-    final Timestamp? timestamp = data['ts'] is Timestamp
-        ? data['ts'] as Timestamp
+({Map<DateTime, double> scoresByDay, Set<DateTime> segmentStarts})
+parseScoreHistory(Iterable<Map<String, Object?>> events) {
+  final records = <_ScoreRecord>[];
+
+  for (final data in events) {
+    final DateTime? timestamp = data['ts'] is Timestamp
+        ? (data['ts'] as Timestamp).toDate()
         : null;
 
     DateTime? day;
     final Object? workoutId = data['workoutId'];
     if (workoutId is String) day = tryParseDateKey(workoutId);
-    day ??= timestamp == null ? null : normalizeDate(timestamp.toDate());
+    day ??= timestamp == null ? null : normalizeDate(timestamp.toLocal());
 
     final double? score = asDouble(data['newScore']);
-    if (day == null || score == null) continue;
+    if (day == null || score == null || !score.isFinite) continue;
 
-    final DateTime normalizedDay = normalizeDate(day);
-    final _ScoreRecord candidate = _ScoreRecord(
-      value: score,
-      timestamp: timestamp?.toDate(),
+    records.add(
+      _ScoreRecord(
+        day: day,
+        value: score,
+        timestamp: timestamp,
+        previousScore: asDouble(data['previousScore']),
+        isAnamnesis: data['type'] == anamnesisScoreEventType,
+      ),
     );
-    final _ScoreRecord? existing = latestByDay[normalizedDay];
-
-    if (existing == null || candidate.isNewerThan(existing)) {
-      latestByDay[normalizedDay] = candidate;
-    }
   }
 
-  return latestByDay.map<DateTime, double>(
-    (DateTime day, _ScoreRecord record) =>
-        MapEntry<DateTime, double>(day, record.value),
+  records.sort(
+    (a, b) => (a.timestamp ?? a.day).compareTo(b.timestamp ?? b.day),
   );
+  final scoresByDay = <DateTime, double>{};
+  final segmentStarts = <DateTime>{};
+  double? latestTimestampedScore;
+  for (final record in records) {
+    final previous = record.previousScore;
+    // Older clients saved the assessment without a score history entry.
+    // The next event can still reveal that its starting score changed.
+    if (record.isAnamnesis ||
+        (record.timestamp != null &&
+            previous != null &&
+            latestTimestampedScore != null &&
+            (previous - latestTimestampedScore).abs() > 1e-8)) {
+      segmentStarts.add(record.day);
+    }
+    scoresByDay[record.day] = record.value;
+    if (record.timestamp != null) latestTimestampedScore = record.value;
+  }
+
+  return (scoresByDay: scoresByDay, segmentStarts: segmentStarts);
 }
 
 class _ScoreRecord {
-  const _ScoreRecord({required this.value, required this.timestamp});
+  const _ScoreRecord({
+    required this.day,
+    required this.value,
+    required this.timestamp,
+    required this.previousScore,
+    required this.isAnamnesis,
+  });
 
+  final DateTime day;
   final double value;
   final DateTime? timestamp;
-
-  bool isNewerThan(_ScoreRecord other) {
-    if (timestamp == null) return other.timestamp == null;
-    if (other.timestamp == null) return true;
-    return timestamp!.isAfter(other.timestamp!);
-  }
+  final double? previousScore;
+  final bool isAnamnesis;
 }

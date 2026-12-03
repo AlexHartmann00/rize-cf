@@ -116,27 +116,32 @@ int computeCurrentStreakFromHistoryAt(
 }
 
 class Time {
+  const Time(this.hour, this.minute)
+    : assert(hour >= 0 && hour < 24),
+      assert(minute >= 0 && minute < 60);
+
   final int hour;
   final int minute;
-  Time(this.hour, this.minute);
 
-  factory Time.parse(String input) {
-    if (input.isEmpty) {
-      return Time(-1, -1);
+  static Time? tryParse(Object? input) {
+    if (input is! String) return null;
+    final parts = input.split(':');
+    if (parts.length != 2) return null;
+
+    final hour = int.tryParse(parts[0], radix: 10);
+    final minute = int.tryParse(parts[1], radix: 10);
+    if (hour == null ||
+        hour < 0 ||
+        hour >= 24 ||
+        minute == null ||
+        minute < 0 ||
+        minute >= 60) {
+      return null;
     }
-    List<String> parts = input.split(':');
-    if (parts.length != 2) {
-      throw FormatException('Invalid time format');
-    }
-    int hour = int.parse(parts[0]);
-    int minute = int.parse(parts[1]);
     return Time(hour, minute);
   }
 
   TimeOfDay toTimeOfDay() {
-    if (hour == -1 && minute == -1) {
-      return TimeOfDay.any;
-    }
     if (hour < 12) {
       return TimeOfDay.morning;
     }

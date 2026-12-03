@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart' hide TimeOfDay;
+import 'package:rize/globals.dart' as globals;
 import 'package:rize/helpers/workout_library_helpers.dart';
 import 'package:rize/helpers/muscle_group_labels.dart';
 import 'package:rize/helpers/home_page_helpers.dart';
@@ -74,6 +75,31 @@ void main() {
     });
 
     expect(user.isPro, isTrue);
+  });
+
+  test('missing and invalid reminder times leave the reminder disabled', () {
+    expect(UserData.fromJson({}).spinReminderTime, isNull);
+    for (final value in [
+      null,
+      '',
+      '  ',
+      '-1:-1',
+      '24:00',
+      '10:60',
+      '9',
+      1600,
+    ]) {
+      final user = UserData.fromJson({'spinReminderTime': value});
+      expect(user.spinReminderTime, isNull, reason: 'Stored value: $value');
+    }
+  });
+
+  test('reminder times accept legacy unpadded values and midnight', () {
+    for (final (value, hour, minute) in [('8:5', 8, 5), ('00:00', 0, 0)]) {
+      final user = UserData.fromJson({'spinReminderTime': value});
+      expect(user.spinReminderTime?.hour, hour);
+      expect(user.spinReminderTime?.minute, minute);
+    }
   });
 
   test('current progress score comes from the newest history day', () {
@@ -677,12 +703,40 @@ void main() {
   testWidgets('settings page uses an in-page header without an app bar', (
     WidgetTester tester,
   ) async {
+    final previousUser = globals.userData;
+    addTearDown(() => globals.userData = previousUser);
+    globals.userData = UserData.fromJson({'spinReminderTime': ''});
+
     await tester.pumpWidget(const MaterialApp(home: SettingsPage()));
     await tester.pump();
 
     expect(find.text('Einstellungen'), findsOneWidget);
     expect(find.text('Tagesaufgaben-Erinnerung'), findsOneWidget);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
+    expect(find.text('Erinnerungszeit'), findsNothing);
+    expect(find.textContaining('0-1'), findsNothing);
     expect(find.byType(AppBar), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the time picker opens at the saved reminder time', (
+    tester,
+  ) async {
+    final previousUser = globals.userData;
+    addTearDown(() => globals.userData = previousUser);
+    globals.userData = UserData.fromJson({'spinReminderTime': '8:5'});
+
+    await tester.pumpWidget(const MaterialApp(home: SettingsPage()));
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
+    expect(find.text('08:05 Uhr'), findsOneWidget);
+    await tester.tap(find.text('Erinnerungszeit'));
+    await tester.pumpAndSettle();
+
+    final picker = tester.widget<TimePickerDialog>(
+      find.byType(TimePickerDialog),
+    );
+    expect(picker.initialTime.hour, 8);
+    expect(picker.initialTime.minute, 5);
     expect(tester.takeException(), isNull);
   });
 
@@ -726,7 +780,10 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: AnamnesisQuestionnaireFlow(questionnaire: questionnaire),
+        home: AnamnesisQuestionnaireFlow(
+          questionnaire: questionnaire,
+          userId: 'test-user',
+        ),
       ),
     );
     expect(find.text('Willkommen bei RIZE'), findsOneWidget);
@@ -852,7 +909,10 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: AnamnesisQuestionnaireFlow(questionnaire: questionnaire),
+        home: AnamnesisQuestionnaireFlow(
+          questionnaire: questionnaire,
+          userId: 'test-user',
+        ),
       ),
     );
     await tester.ensureVisible(

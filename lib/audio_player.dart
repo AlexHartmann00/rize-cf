@@ -11,15 +11,17 @@ Future<void> playTimerSound({Duration position = Duration.zero}) async {
     await _timerPlayer.stop(); // ensure clean restart
     if (!kIsWeb &&
         defaultTargetPlatform == TargetPlatform.android &&
-        await _timerAudio.invokeMethod<bool>('ringerIsNormal') != true)
+        await _timerAudio.invokeMethod<bool>('ringerIsNormal') != true) {
       return;
+    }
     await _timerPlayer.play(
       AssetSource('sounds/timer_done.wav'),
+      ctx: AudioContextConfig(respectSilence: true).build(),
       volume: 1.0,
       position: position,
     );
   } catch (e) {
-    print('Timer sound failed: $e');
+    debugPrint('Timer sound failed: $e');
   }
 }
 
@@ -27,6 +29,6 @@ Future<void> stopTimerSound() async {
   try {
     await _timerPlayer.stop();
   } catch (e) {
-    print('Stopping timer sound failed: $e');
+    debugPrint('Stopping timer sound failed: $e');
   }
 }

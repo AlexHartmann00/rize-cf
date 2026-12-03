@@ -102,16 +102,15 @@ class HttpFunctionStartupTest(unittest.TestCase):
 
         self.assertEqual(send.call_count, 2)
         daily, streak = [call.args[0].notification for call in send.call_args_list]
-        self.assertEqual(daily.title, "Coach Flo hier")
+        self.assertEqual(daily.title, "Zeit für Deine Tagesaufgabe")
         self.assertEqual(
             daily.body,
-            "Was ziehst du heute? Dreh die Walze, den Rest zeig ich dir.",
+            "Deine heutige Tagesaufgabe wartet auf Dich. Ein kurzer Impuls reicht.",
         )
-        self.assertEqual(streak.title, "Coach Flo hier")
+        self.assertEqual(streak.title, "Deine Serie wartet auf Dich 🔥")
         self.assertEqual(
             streak.body,
-            "Ein kurzer Impuls reicht und deine Serie geht weiter. "
-            "Dreh die Walze, ich zeig dir, wie's geht.",
+            "Eine kurze Tagesaufgabe hält Deinen Lauf am Leben.",
         )
 
     def test_http_wrappers_start_and_validate_requests(self):

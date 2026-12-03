@@ -241,22 +241,33 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
 
   Future<void> _openQuestionnaireWhenRequired() =>
       _questionnaireLaunchGuard.run(() async {
-        if (!mounted) return;
-        final bool questionnaireSubmitted =
-            globals.userData?.anamnesisCompleted ?? false;
-        if (questionnaireSubmitted || !mounted) return;
-
-        final questionnaire = await loadAnamnesisQuestionnaire();
         if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+        final userId = authServiceNotifier.value.currentUser?.uid;
+        if (userId == null) return;
 
-        final bool? completed = await Navigator.of(context).push<bool>(
-          MaterialPageRoute<bool>(
-            builder: (_) =>
-                AnamnesisQuestionnaireFlow(questionnaire: questionnaire),
-          ),
-        );
-        if (completed == true && mounted) {
-          await _initializeUser(reloadAppData: true);
+        try {
+          if (await hasCompletedAnamnesis(userId) || !mounted) return;
+          final questionnaire = await loadAnamnesisQuestionnaire();
+          if (!mounted ||
+              authServiceNotifier.value.currentUser?.uid != userId ||
+              ModalRoute.of(context)?.isCurrent != true) {
+            return;
+          }
+
+          final completed = await Navigator.of(context).push<bool>(
+            MaterialPageRoute<bool>(
+              builder: (_) => AnamnesisQuestionnaireFlow(
+                questionnaire: questionnaire,
+                userId: userId,
+              ),
+            ),
+          );
+          if (completed == true && mounted) {
+            await _initializeUser(reloadAppData: true);
+          }
+        } on FirebaseException catch (error) {
+          // A cached or failed read cannot establish that the account is new.
+          debugPrint('Anamnesis status unavailable: ${error.code}');
         }
       });
 

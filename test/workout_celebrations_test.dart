@@ -190,6 +190,7 @@ void main() {
     ];
     final state = buildMilestoneStates(
       history,
+      referenceTime: now,
     ).singleWhere((m) => m.definition.id == 'month_days_3');
     expect(state.reached, isTrue);
     expect(state.current, 3);

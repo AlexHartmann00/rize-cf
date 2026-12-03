@@ -52,15 +52,43 @@ Future<AnamnesisQuestionnaire> loadAnamnesisQuestionnaire() async {
   return AnamnesisQuestionnaire(entries: entries);
 }
 
-Future<void> saveAnamnesisResponse(AnamnesisQuestionnaire questionnaire) async {
-  print('FB usage: Saving anamnesis response to Firestore');
-  final String userId = authServiceNotifier.value.currentUser!.uid;
+Future<bool> hasCompletedAnamnesis(String userId) async {
   final database = FirebaseFirestore.instance;
-  final batch = database.batch();
-  final response = database.collection('userAnamnesis').doc();
+  final user = database.collection('users').doc(userId);
+  const server = GetOptions(source: Source.server);
 
-  batch.set(response, {
-    'completionTime': FieldValue.serverTimestamp(),
+  final account = await user.get(server);
+  if (account.data()?['anamnesisCompleted'] == true) return true;
+
+  // Older app versions saved the answers without a completion flag.
+  final responses = await database
+      .collection('userAnamnesis')
+      .where('userId', isEqualTo: userId)
+      .limit(1)
+      .get(server);
+  if (responses.docs.isEmpty) return false;
+
+  await user.set({'anamnesisCompleted': true}, SetOptions(merge: true));
+  return true;
+}
+
+Future<void> saveAnamnesisResponse(
+  AnamnesisQuestionnaire questionnaire, {
+  String? expectedUserId,
+}) async {
+  print('FB usage: Saving anamnesis response to Firestore');
+  final userId = authServiceNotifier.value.currentUser?.uid;
+  if (userId == null || (expectedUserId != null && userId != expectedUserId)) {
+    throw StateError('The signed-in account changed during the questionnaire.');
+  }
+  final database = FirebaseFirestore.instance;
+  final response = database.collection('userAnamnesis').doc();
+  final user = database.collection('users').doc(userId);
+  final score = questionnaire.totalScore;
+  final timestamp = FieldValue.serverTimestamp();
+
+  final answers = {
+    'completionTime': timestamp,
     'responses': questionnaire.entries.map((entry) {
       final QuestionnaireResponseOption? selected = entry.selectedOption;
       return <String, dynamic>{
@@ -74,15 +102,25 @@ Future<void> saveAnamnesisResponse(AnamnesisQuestionnaire questionnaire) async {
         'multiplier': selected?.multiplier,
       };
     }).toList(),
-    'totalScore': questionnaire.totalScore,
+    'totalScore': score,
     'userId': userId,
-  });
+  };
 
-  batch.update(database.collection('users').doc(userId), {
-    'intensityScore': questionnaire.totalScore,
-    'anamnesisCompleted': true,
+  await database.runTransaction((transaction) async {
+    final account = await transaction.get(user);
+    // Two devices can both have the questionnaire open before either saves it.
+    if (account.data()?['anamnesisCompleted'] == true) return;
+
+    transaction.set(response, answers);
+    transaction.set(user, {
+      'intensityScore': score,
+      'anamnesisCompleted': true,
+    }, SetOptions(merge: true));
+    transaction.set(
+      user.collection('scoreHistory').doc('anamnesis-${response.id}'),
+      {'ts': timestamp, 'type': anamnesisScoreEventType, 'newScore': score},
+    );
   });
-  await batch.commit();
 }
 
 // Future<void> updateUserIntensityScore(double intensityScore) async {
@@ -98,13 +136,11 @@ Future<void> saveAnamnesisResponse(AnamnesisQuestionnaire questionnaire) async {
 
 Future<void> createUserDocument(String userId) {
   print('FB usage: Creating user document in Firestore');
-  CollectionReference<Map<String, dynamic>> usersCollection = FirebaseFirestore
-      .instance
-      .collection('users');
-
-  return usersCollection.doc(userId).set({
-    'intensityScore': 0.0,
-    'anamnesisCompleted': false,
+  final database = FirebaseFirestore.instance;
+  final user = database.collection('users').doc(userId);
+  return database.runTransaction((transaction) async {
+    if ((await transaction.get(user)).exists) return;
+    transaction.set(user, {'intensityScore': 0.0, 'anamnesisCompleted': false});
   });
 }
 

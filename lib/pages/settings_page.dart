@@ -15,6 +15,8 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  static const _defaultReminderTime = Time(16, 30);
+
   Time? _reminderTime;
   bool _saving = false;
   bool _savingAutoplay = false;
@@ -66,7 +68,7 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _chooseTime() async {
-    final Time current = _reminderTime ?? Time(16, 30);
+    final Time current = _reminderTime ?? _defaultReminderTime;
     final TimeOfDay? selected = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
@@ -89,7 +91,7 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   String get _formattedTime {
-    final Time value = _reminderTime ?? Time(16, 30);
+    final Time value = _reminderTime ?? _defaultReminderTime;
     return '${value.hour.toString().padLeft(2, '0')}:${value.minute.toString().padLeft(2, '0')} Uhr';
   }
 
@@ -196,8 +198,9 @@ class _SettingsPageState extends State<SettingsPage> {
                             else
                               Switch.adaptive(
                                 value: _reminderTime != null,
-                                onChanged: (bool enabled) =>
-                                    _setReminder(enabled ? Time(16, 30) : null),
+                                onChanged: (bool enabled) => _setReminder(
+                                  enabled ? _defaultReminderTime : null,
+                                ),
                               ),
                           ],
                         ),

@@ -288,8 +288,8 @@ def build_spin_reminder_message(
     return messaging.Message(
         token=fcm_token,
         notification=messaging.Notification(
-            title="Coach Flo hier",
-            body="Was ziehst du heute? Dreh die Walze, den Rest zeig ich dir.",
+            title="Zeit für Deine Tagesaufgabe",
+            body="Deine heutige Tagesaufgabe wartet auf Dich. Ein kurzer Impuls reicht.",
         ),
         data={
             "type": "daily_task_reminder",
@@ -804,11 +804,8 @@ def send_streak_reminders(event: scheduler_fn.ScheduledEvent) -> None:
         message = messaging.Message(
             token=token.strip(),
             notification=messaging.Notification(
-                title="Coach Flo hier",
-                body=(
-                    "Ein kurzer Impuls reicht und deine Serie geht weiter. "
-                    "Dreh die Walze, ich zeig dir, wie's geht."
-                ),
+                title="Deine Serie wartet auf Dich 🔥",
+                body="Eine kurze Tagesaufgabe hält Deinen Lauf am Leben.",
             ),
             data={"type": "streak_reminder", "date": today_id, "route": "/home"},
         )

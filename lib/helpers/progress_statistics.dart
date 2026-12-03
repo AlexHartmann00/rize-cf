@@ -24,11 +24,13 @@ class ProgressPoint {
     required this.index,
     required this.date,
     required this.value,
+    this.startsNewSegment = false,
   });
 
   final int index;
   final DateTime date;
   final double? value;
+  final bool startsNewSegment;
 }
 
 @immutable
@@ -183,11 +185,17 @@ List<ProgressPoint> scorePointsForPeriod(
   Map<DateTime, double> scoreByDay,
   DateTime end, {
   int dayCount = 30,
+  Set<DateTime> segmentStarts = const {},
 }) {
   final List<DateTime> days = daysEndingAt(end, count: dayCount).toList();
   return List<ProgressPoint>.generate(days.length, (int index) {
     final DateTime date = days[index];
-    return ProgressPoint(index: index, date: date, value: scoreByDay[date]);
+    return ProgressPoint(
+      index: index,
+      date: date,
+      value: scoreByDay[date],
+      startsNewSegment: segmentStarts.contains(date),
+    );
   });
 }
 

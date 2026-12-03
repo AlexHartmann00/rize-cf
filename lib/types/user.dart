@@ -36,11 +36,8 @@ class UserData {
     }.contains(subscriptionStatus);
     return UserData(
       intensityScore: json['intensityScore']?.toDouble() ?? 0.0,
-      // Older accounts predate the explicit completion flag.
-      anamnesisCompleted:
-          (json['anamnesisCompleted'] as bool?) ??
-          ((json['intensityScore']?.toDouble() ?? 0.0) != 0),
-      spinReminderTime: Time.parse(json['spinReminderTime'] ?? ''),
+      anamnesisCompleted: json['anamnesisCompleted'] == true,
+      spinReminderTime: Time.tryParse(json['spinReminderTime']),
       isPro:
           subscriptionStatus == 'active' ||
           (json['isPro'] == true && !hasTerminalStatus) ||

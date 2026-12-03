@@ -331,6 +331,11 @@ class ProgressChartCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<FlSpot> impactSpots = _spots(impactPoints);
     final List<FlSpot> scoreSpots = _spots(scorePoints);
+    final scoreBaselineX = {
+      for (final point in scorePoints)
+        if (point.startsNewSegment && point.value != null)
+          point.index.toDouble(),
+    };
     final List<double> values = <double>[
       ...impactSpots.map((FlSpot spot) => spot.y),
       ...scoreSpots.map((FlSpot spot) => spot.y),
@@ -404,8 +409,8 @@ class ProgressChartCard extends StatelessWidget {
                 ? const _EmptyChart()
                 : LineChart(
                     LineChartData(
-                      minX: 0,
-                      maxX: math.max(0, impactPoints.length - 1).toDouble(),
+                      minX: -0.75,
+                      maxX: math.max(0, impactPoints.length - 1) + 0.75,
                       minY: range.min,
                       maxY: range.max,
                       clipData: const FlClipData.all(),
@@ -463,6 +468,7 @@ class ProgressChartCard extends StatelessWidget {
                             showTitles: true,
                             reservedSize: 28,
                             interval: 9,
+                            minIncluded: false,
                             maxIncluded: false,
                             getTitlesWidget: (double value, TitleMeta meta) {
                               final int index = value.round();
@@ -486,12 +492,28 @@ class ProgressChartCard extends StatelessWidget {
                       ),
                       lineBarsData: <LineChartBarData>[
                         LineChartBarData(
-                          spots: scoreSpots,
-                          isCurved: true,
-                          curveSmoothness: 0.22,
+                          spots: [
+                            for (final (index, spot) in scoreSpots.indexed) ...[
+                              if (index > 0 && scoreBaselineX.contains(spot.x))
+                                FlSpot.nullSpot,
+                              spot,
+                            ],
+                          ],
                           barWidth: 3,
                           color: rizeCyan,
-                          dotData: const FlDotData(show: false),
+                          dotData: FlDotData(
+                            getDotPainter: (spot, _, _, _) {
+                              final isBaseline = scoreBaselineX.contains(
+                                spot.x,
+                              );
+                              return FlDotCirclePainter(
+                                radius: isBaseline ? 4 : 1.5,
+                                color: rizeCyan,
+                                strokeWidth: isBaseline ? 1.5 : 0,
+                                strokeColor: Colors.white,
+                              );
+                            },
+                          ),
                           belowBarData: BarAreaData(
                             show: true,
                             gradient: LinearGradient(
@@ -523,9 +545,15 @@ class ProgressChartCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    duration: const Duration(milliseconds: 350),
+                    duration: scoreBaselineX.isEmpty
+                        ? const Duration(milliseconds: 350)
+                        : Duration.zero,
                   ),
           ),
+          if (scoreBaselineX.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 8),
+            const _LegendDot(label: 'Neue Score-Basis', color: rizeCyan),
+          ],
         ],
       ),
     );

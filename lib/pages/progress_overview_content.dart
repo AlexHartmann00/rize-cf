@@ -74,8 +74,8 @@ class ProgressOverviewContent extends StatelessWidget {
                       }
 
                       final DateTime today = normalizeDate(DateTime.now());
-                      final Map<DateTime, double> scores = parseScoreHistory(
-                        scoreSnapshot.data!.docs,
+                      final scoreHistory = parseScoreHistory(
+                        scoreSnapshot.data!.docs.map((doc) => doc.data()),
                       );
 
                       return _ProgressDashboard(
@@ -93,8 +93,14 @@ class ProgressOverviewContent extends StatelessWidget {
                           statistics.impactByDay,
                           today,
                         ),
-                        scorePoints: scorePointsForPeriod(scores, today),
-                        currentScore: latestScoreFromHistory(scores),
+                        scorePoints: scorePointsForPeriod(
+                          scoreHistory.scoresByDay,
+                          today,
+                          segmentStarts: scoreHistory.segmentStarts,
+                        ),
+                        currentScore: latestScoreFromHistory(
+                          scoreHistory.scoresByDay,
+                        ),
                         history: entries
                             .map((WorkoutDayEntry entry) => entry.workout)
                             .toList(growable: false),
