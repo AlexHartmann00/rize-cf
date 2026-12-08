@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:rize/types/user.dart';
 import 'package:rize/helpers/workout_celebrations.dart';
+import 'package:rize/helpers/workout_streak.dart';
 import 'package:rize/widgets/progress_celebration.dart';
 import 'dart:math';
 
@@ -354,13 +355,57 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
   bool _isSpinning = false;
   bool _checkingProNudge = false;
 
-  late Future<List<ScheduledWorkout>> _historyFuture;
+  late Future<WorkoutStreak> _streakFuture;
 
   @override
   void initState() {
     super.initState();
-    _historyFuture = loadWorkoutHistoryFromServer();
+    _streakFuture = _loadStreak(loadWorkoutHistoryFromServer());
     _restoreMuscleFilters();
+  }
+
+  Future<WorkoutStreak> _loadStreak(
+    Future<List<ScheduledWorkout>> history,
+  ) async {
+    final userId = authServiceNotifier.value.currentUser?.uid;
+    final workouts = await history;
+    final today = DateTime.now();
+    final streak = WorkoutStreak.fromHistory(workouts, today);
+    if (streak.earnedToday && userId != null && mounted) {
+      await queueWorkoutCelebration(
+        context,
+        () => _announceRescueRing(userId, today),
+      );
+    }
+    return streak;
+  }
+
+  Future<void> _announceRescueRing(String userId, DateTime day) async {
+    try {
+      final claimed = await claimRescueRingNotice(userId, day);
+      if (!claimed ||
+          !mounted ||
+          authServiceNotifier.value.currentUser?.uid != userId) {
+        return;
+      }
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('🛟 Serien-Rettungsring verdient!'),
+          content: const Text(
+            'Dein Rettungsring schützt Deine Serie automatisch, wenn Du einen Tag aussetzt.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Alles klar'),
+            ),
+          ],
+        ),
+      );
+    } on FirebaseException catch (error) {
+      debugPrint('Rescue ring notice unavailable: ${error.code}');
+    }
   }
 
   Future<void> _restoreMuscleFilters() async {
@@ -400,27 +445,21 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
   Widget build(BuildContext context) {
     final DailyWorkoutPlan? plan = globals.dailyWorkoutPlan;
 
-    return FutureBuilder<List<ScheduledWorkout>>(
-      future: _historyFuture,
-      builder:
-          (
-            BuildContext context,
-            AsyncSnapshot<List<ScheduledWorkout>> snapshot,
-          ) {
-            final int streak = snapshot.hasData
-                ? computeCurrentStreakFromHistory(snapshot.data!)
-                : 0;
+    return FutureBuilder<WorkoutStreak>(
+      future: _streakFuture,
+      builder: (BuildContext context, AsyncSnapshot<WorkoutStreak> snapshot) {
+        final int streak = snapshot.data?.current ?? 0;
 
-            if (plan == null) {
-              return _buildNoWorkoutState(streak);
-            }
+        if (plan == null) {
+          return _buildNoWorkoutState(streak);
+        }
 
-            if (plan.isCompleted) {
-              return _buildCompletedState(plan, streak);
-            }
+        if (plan.isCompleted) {
+          return _buildCompletedState(plan, streak);
+        }
 
-            return _buildActiveWorkoutState(plan, streak);
-          },
+        return _buildActiveWorkoutState(plan, streak);
+      },
     );
   }
 
@@ -729,14 +768,14 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
     if (!mounted) return;
     final Future<List<ScheduledWorkout>> historyFuture =
         loadWorkoutHistoryFromServer();
-    setState(() {
-      _historyFuture = historyFuture;
-    });
+    final streakFuture = _loadStreak(historyFuture);
+    setState(() => _streakFuture = streakFuture);
 
     final DailyWorkoutPlan? plan = await loadDailyWorkoutPlan();
     if (!mounted) return;
     setState(() => globals.dailyWorkoutPlan = plan);
     final List<ScheduledWorkout> history = await historyFuture;
+    await streakFuture;
     if (!mounted || !showNudge) return;
     await _showProNudgeWhenEligible(history);
   }

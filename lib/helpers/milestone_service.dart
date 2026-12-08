@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rize/helpers/auth_service.dart';
+import 'package:rize/helpers/workout_streak.dart';
 import 'package:rize/firestore.dart';
 import 'package:rize/types/workout.dart';
 
@@ -804,6 +805,7 @@ List<MilestoneState> buildMilestoneStates(
   final career = {
     ..._summarize(history),
     ..._summarizeCareerGoals(history, now),
+    MilestoneMetric.streak: WorkoutStreak.fromHistory(history, now).best,
   };
   final week = _summarize(
     history.where((workout) => _isOnOrAfter(workout.scheduledDay, weekStart)),
@@ -879,7 +881,6 @@ Map<MilestoneMetric, int> _summarize(Iterable<ScheduledWorkout> workouts) {
 
   return {
     MilestoneMetric.workouts: completedWorkouts,
-    MilestoneMetric.streak: _bestStreak(activeDays),
     MilestoneMetric.repetitions: repetitions,
     MilestoneMetric.holdSeconds: holdSeconds,
     MilestoneMetric.rounds: rounds,
@@ -989,22 +990,6 @@ int _comebackProgress(
           today.difference(comebackStart).inDays < _comebackWindowDays
       ? completedInWindow
       : 0;
-}
-
-int _bestStreak(Set<DateTime> days) {
-  if (days.isEmpty) return 0;
-  final List<DateTime> sorted = days.toList()..sort();
-  int best = 1;
-  int current = 1;
-  for (int index = 1; index < sorted.length; index++) {
-    if (sorted[index].difference(sorted[index - 1]).inDays == 1) {
-      current++;
-      if (current > best) best = current;
-    } else {
-      current = 1;
-    }
-  }
-  return best;
 }
 
 DateTime _startOfWeek(DateTime date) =>

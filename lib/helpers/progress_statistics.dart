@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:rize/types/workout.dart';
 import 'date_helpers.dart';
+import 'workout_streak.dart';
 
 @immutable
 class WorkoutDayEntry {
@@ -66,10 +67,10 @@ class ProgressStatistics {
     for (final WorkoutDayEntry entry in sorted) {
       final ScheduledWorkout workout = entry.workout;
       final int completed = completedWorkoutUnits(workout.schedule);
+      final DateTime day = normalizeDate(entry.date);
+      if (workout.hasActivity) activeDays.add(day);
       if (completed <= 0) continue;
 
-      final DateTime day = normalizeDate(entry.date);
-      activeDays.add(day);
       completedUnits += completed;
 
       if (workout.workoutType == WorkoutType.dynamic) {
@@ -123,46 +124,13 @@ int completedWorkoutUnits(List<WorkoutStep> schedule) => schedule.fold<int>(
   (int total, WorkoutStep step) => total + step.completedUnits,
 );
 
-int currentStreak(Set<DateTime> activeDays, DateTime today) {
-  if (activeDays.isEmpty) return 0;
-
-  final Set<DateTime> normalized = activeDays
-      .map<DateTime>(normalizeDate)
-      .toSet();
-  DateTime cursor = normalizeDate(today);
-
-  if (!normalized.contains(cursor)) {
-    final DateTime yesterday = cursor.subtract(const Duration(days: 1));
-    if (!normalized.contains(yesterday)) return 0;
-    cursor = yesterday;
-  }
-
-  int result = 0;
-  while (normalized.contains(cursor)) {
-    result++;
-    cursor = cursor.subtract(const Duration(days: 1));
-  }
-  return result;
-}
+int currentStreak(Set<DateTime> activeDays, DateTime today) =>
+    WorkoutStreak.fromDays(activeDays, today).current;
 
 int bestStreak(Set<DateTime> activeDays) {
   if (activeDays.isEmpty) return 0;
-
-  final List<DateTime> dates =
-      activeDays.map<DateTime>(normalizeDate).toSet().toList()..sort();
-
-  int best = 1;
-  int running = 1;
-
-  for (int index = 1; index < dates.length; index++) {
-    if (dates[index].difference(dates[index - 1]).inDays == 1) {
-      running++;
-      if (running > best) best = running;
-    } else {
-      running = 1;
-    }
-  }
-  return best;
+  final last = activeDays.reduce((a, b) => a.isAfter(b) ? a : b);
+  return WorkoutStreak.fromDays(activeDays, last).best;
 }
 
 List<ProgressPoint> impactPointsForPeriod(

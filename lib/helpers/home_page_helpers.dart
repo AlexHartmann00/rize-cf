@@ -1,4 +1,5 @@
 import 'package:rize/types/config.dart';
+import 'package:rize/helpers/workout_library_helpers.dart';
 import 'package:rize/types/workout.dart';
 import 'package:rize/utils.dart';
 
@@ -14,8 +15,12 @@ List<Workout> workoutsForUserIntensity({
 
   final List<Workout> matches = workouts
       .where((Workout workout) {
-        return workout.impactScore >= intensityScore - lowerTolerance &&
-            workout.impactScore <= intensityScore + upperTolerance;
+        return workoutImpactInRange(
+          workout.impactScore,
+          intensityScore,
+          lowerTolerance: lowerTolerance,
+          upperTolerance: upperTolerance,
+        );
       })
       .toList(growable: false);
 

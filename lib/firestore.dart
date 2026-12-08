@@ -197,6 +197,22 @@ Future<void> uploadWorkoutToServer(ScheduledWorkout workout) async {
   await reference.set(jsonData, SetOptions(merge: true));
 }
 
+/// Only one device announces an earned ring for this account and calendar day.
+Future<bool> claimRescueRingNotice(String userId, DateTime day) {
+  final store = FirebaseFirestore.instance;
+  final user = store.collection('users').doc(userId);
+  final dayKey = DateFormat('yyyy-MM-dd').format(day);
+  return store.runTransaction((transaction) async {
+    final snapshot = await transaction.get(user);
+    final lastDay = snapshot.data()?['lastRescueRingNoticeDay'];
+    if (lastDay is String && lastDay.compareTo(dayKey) >= 0) return false;
+    transaction.set(user, {
+      'lastRescueRingNoticeDay': dayKey,
+    }, SetOptions(merge: true));
+    return true;
+  });
+}
+
 Future<List<ScheduledWorkout>> loadWorkoutHistoryFromServer() async {
   String userId = authServiceNotifier.value.currentUser?.uid ?? '';
 

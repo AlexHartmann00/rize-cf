@@ -75,6 +75,18 @@ List<Workout> filterWorkoutLibrary(
   );
 }
 
+bool workoutImpactInRange(
+  double impact,
+  double score, {
+  required double lowerTolerance,
+  double upperTolerance = 0.15,
+}) {
+  final extraBelow = score > 0.85 ? 1 - score : 0.0;
+  // Include decimal catalogue values exactly on a calculated boundary.
+  return impact >= score - lowerTolerance - extraBelow - 1e-9 &&
+      impact <= score + upperTolerance + 1e-9;
+}
+
 /// Selects up to [workoutCount] free workouts while covering as many muscle
 /// groups and workout types as possible.
 ///
@@ -97,13 +109,24 @@ List<Workout> freeWorkoutSelection(
       );
       return comparison != 0 ? comparison : a.id.compareTo(b.id);
     });
-  // Keep the usual tolerance; fill missing slots with the nearest neighbours.
-  final int inRange = nearest
-      .where((workout) => (workout.impactScore - score).abs() <= 0.15 + 1e-9)
-      .length;
-  final List<Workout> candidates = nearest
-      .take(max(desiredCount, inRange))
+  // Keep eligible workouts, filling any empty slots with the nearest others.
+  final candidates = nearest
+      .where(
+        (workout) => workoutImpactInRange(
+          workout.impactScore,
+          score,
+          lowerTolerance: 0.15,
+        ),
+      )
       .toList();
+  if (candidates.length < desiredCount) {
+    final eligible = candidates.toSet();
+    candidates.addAll(
+      nearest
+          .where((w) => !eligible.contains(w))
+          .take(desiredCount - candidates.length),
+    );
+  }
   final Set<String> uncoveredMuscles = candidates
       .expand((Workout workout) => workout.usedMuscleGroups)
       .toSet();

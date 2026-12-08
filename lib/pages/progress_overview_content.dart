@@ -6,6 +6,7 @@ import 'package:rize/helpers/date_helpers.dart';
 import 'package:rize/helpers/progress_firestore_parser.dart';
 import 'package:rize/helpers/progress_formatters.dart';
 import 'package:rize/helpers/progress_statistics.dart';
+import 'package:rize/helpers/workout_streak.dart';
 import 'package:rize/widgets/progress_overview_widgets.dart';
 import 'package:rize/widgets/milestone_widgets.dart';
 import 'package:rize/widgets/pro_upgrade_cta.dart';
@@ -134,8 +135,7 @@ class _ProgressDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int current = currentStreak(statistics.activeDays, today);
-    final int best = bestStreak(statistics.activeDays);
+    final streak = WorkoutStreak.fromDays(statistics.activeDays, today);
     final dynamic userData = globals.userData;
     final bool isPro = userData?.isPro == true;
     final double effectiveScore = currentScore ?? userData?.intensityScore ?? 0;
@@ -176,8 +176,8 @@ class _ProgressDashboard extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               ProgressHero(
-                currentStreak: current,
-                bestStreak: best,
+                currentStreak: streak.current,
+                bestStreak: streak.best,
                 level: level,
                 levelProgress: levelProgress,
                 activeDaysThisMonth: activeDayNumbersForMonth(

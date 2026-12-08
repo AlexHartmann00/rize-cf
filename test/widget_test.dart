@@ -526,6 +526,38 @@ void main() {
     ]);
   });
 
+  test('high scores extend only the lower edge by one minus the score', () {
+    List<double> pool(double score, List<double> impacts) =>
+        workoutsForUserIntensity(
+          workouts: [
+            for (final value in impacts)
+              workout('w$value', [], impactScore: value),
+          ],
+          intensityScore: score,
+          upperTolerance: 0.02,
+        ).map((w) => w.impactScore).toList();
+    expect(pool(.85, [.549, .55, .87, .871]), [.55, .87]);
+    expect(pool(.9, [.499, .5, .6, .92, .921]), [.5, .6, .92]);
+    expect(pool(1, [.699, .7, 1]), [.7, 1]);
+  });
+
+  test(
+    'free catalogue selection can include exercises in the expanded band',
+    () {
+      final near = workout('near', ['chest'], impactScore: .9);
+      final easier = workout('easier', ['legs', 'back'], impactScore: .65);
+      final outside = workout('outside', [
+        'legs',
+        'back',
+        'arms',
+      ], impactScore: .649);
+      expect(
+        freeWorkoutSelection([near, easier, outside], .9, workoutCount: 1),
+        [easier],
+      );
+    },
+  );
+
   test('daily spin deprioritizes recently trained muscles', () {
     final DateTime today = DateTime(2026, 8, 30);
     final ScheduledWorkout recentChest = ScheduledWorkout.fromBaseWorkout(

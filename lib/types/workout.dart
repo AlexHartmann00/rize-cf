@@ -257,6 +257,9 @@ class ScheduledWorkout extends Workout {
       ? '${targetForIntensity(intensityFactor)} Sek.'
       : '${targetForIntensity(intensityFactor)} Wdh.';
 
+  bool get hasActivity =>
+      schedule.any((step) => (step.actualValue ?? step.completedUnits) > 0);
+
   /// Goal attainment is separate from whether a round has been submitted.
   /// Old history entries without actual values retain their round-based credit.
   double achievedUnits(WorkoutStep step) {

@@ -13,13 +13,14 @@ List<WorkoutDayEntry> parseWorkoutHistory(
       in documents) {
     final Map<String, Object?> data = document.data();
     final Object? scheduledAt = data['scheduledAt'];
-    DateTime? date = scheduledAt is Timestamp
+    // Use the recorded training day even when viewing history in another timezone.
+    DateTime? date = data['dayKey'] is String
+        ? tryParseDateKey(data['dayKey']! as String)
+        : null;
+    date ??= scheduledAt is Timestamp
         ? scheduledAt.toDate()
         : scheduledAt is String
         ? DateTime.tryParse(scheduledAt)
-        : null;
-    date ??= data['dayKey'] is String
-        ? tryParseDateKey(data['dayKey']! as String)
         : null;
     date ??= tryParseDateKey(document.id);
     if (date == null) continue;
