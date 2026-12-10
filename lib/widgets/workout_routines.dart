@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:rize/globals.dart' as globals;
 import 'package:rize/helpers/external_link.dart';
+import 'package:rize/widgets/pro_upgrade_cta.dart';
 import 'package:rize/helpers/rize_style_helpers.dart';
 import 'package:rize/youtube.dart';
 
@@ -78,7 +80,14 @@ class WorkoutRoutineCard extends StatelessWidget {
   final WorkoutRoutine routine;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: globals.currentUserData,
+    child: _playableCard(context),
+    builder: (context, user, playableCard) =>
+        user?.isPro == true ? playableCard! : _lockedCard(context, routine),
+  );
+
+  Widget _playableCard(BuildContext context) {
     final accent = routine.accent;
     return Material(
       color: const Color(0xFF132D48),
@@ -121,6 +130,14 @@ class WorkoutRoutineCard extends StatelessWidget {
   }
 }
 
+Widget _lockedCard(BuildContext context, WorkoutRoutine routine) =>
+    ProFeatureLock(
+      title: routine.title,
+      description: '${routine.timing} · mit RIZE Pro',
+      onTap: () =>
+          showProUpgradeSheet(context, source: 'routine_${routine.name}'),
+    );
+
 class _WorkoutRoutinePage extends StatefulWidget {
   const _WorkoutRoutinePage({required this.routine});
   final WorkoutRoutine routine;
@@ -132,7 +149,26 @@ class _WorkoutRoutinePageState extends State<_WorkoutRoutinePage> {
   int _selected = 0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: globals.currentUserData,
+    builder: (context, user, _) => user?.isPro == true
+        ? _playerPage(context)
+        : Scaffold(
+            backgroundColor: const Color(0xFF102339),
+            appBar: AppBar(title: Text(widget.routine.title)),
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: _lockedCard(context, widget.routine),
+                ),
+              ),
+            ),
+          ),
+  );
+
+  Widget _playerPage(BuildContext context) {
     final routine = widget.routine;
     final selected = routine.videos[_selected];
     const background = Color(0xFF102339);

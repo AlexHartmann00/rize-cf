@@ -1,18 +1,60 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rize/globals.dart' as globals;
+import 'package:rize/types/user.dart';
 import 'package:rize/widgets/workout_routines.dart';
 import 'package:rize/widgets/youtube_consent.dart';
 import 'package:rize/youtube.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 void main() {
+  final pro = UserData(intensityScore: 0, spinReminderTime: null, isPro: true);
+  final free = UserData(intensityScore: 0, spinReminderTime: null);
+  tearDown(() => globals.userData = null);
   for (final (routine, first, last) in [
     (WorkoutRoutine.warmUp, '3bLWCfHNXoE', 'CKVEBC52llg'),
     (WorkoutRoutine.coolDown, 'bSIVT9eu-qs', 'NZVv0Fd1de4'),
   ]) {
     testWidgets(
+      '${routine.title} gates free access, including an open player after Pro expires',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(home: Scaffold(body: WorkoutRoutineCard(routine))),
+        );
+        expect(find.text('PRO'), findsOneWidget);
+        globals.userData = free;
+        await tester.pump();
+        await tester.tap(find.text(routine.title));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('pro-upgrade-sheet-background')),
+          findsOneWidget,
+        );
+        expect(find.byType(YoutubeVideo), findsNothing);
+        expect(find.byTooltip('Playlist auf YouTube öffnen'), findsNothing);
+        Navigator.of(
+          tester.element(
+            find.byKey(const ValueKey('pro-upgrade-sheet-background')),
+          ),
+        ).pop();
+        await tester.pumpAndSettle();
+        globals.userData = pro;
+        await tester.pump();
+        await tester.tap(find.text(routine.title));
+        await tester.pumpAndSettle();
+        expect(find.byType(YoutubeVideo), findsOneWidget);
+        globals.userData = free;
+        await tester.pumpAndSettle();
+        expect(find.byType(YoutubeVideo), findsNothing);
+        expect(find.byTooltip('Playlist auf YouTube öffnen'), findsNothing);
+        expect(find.text('PRO'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
       '${routine.title} opens on demand and switches videos behind consent',
       (tester) async {
+        globals.userData = pro;
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = const Size(360, 640);
         addTearDown(tester.view.reset);

@@ -56,10 +56,12 @@ void main() async {
   authServiceNotifier.value.authStateChanges.listen((user) {
     if (user != null) {
       loadUserData(user.uid).then((userData) {
+        if (authServiceNotifier.value.currentUser?.uid != user.uid) return;
         globals.userData = userData;
         print('User logged in: ${user.uid}');
         globals.authenticatedUserId = user.uid;
         loadIntensityLevels().then((value) {
+          if (authServiceNotifier.value.currentUser?.uid != user.uid) return;
           globals.intensityLevels = value;
           print(
             'levels debug: ${value.length}; user score: ${globals.userData!.intensityScore}; levels: ${value.map((e) => '${e.label} ${e.minScore}-${e.maxScore}').toList()}',
@@ -76,6 +78,7 @@ void main() async {
       });
     } else {
       print('User logged out');
+      globals.userData = null;
       globals.authenticatedUserId = null;
     }
   });
