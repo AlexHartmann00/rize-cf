@@ -4,6 +4,7 @@ import 'package:rize/types/user.dart';
 import 'package:rize/helpers/workout_celebrations.dart';
 import 'package:rize/helpers/workout_streak.dart';
 import 'package:rize/widgets/progress_celebration.dart';
+import 'package:rize/widgets/rescue_ring_dialog.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -30,6 +31,7 @@ import 'package:rize/types/workout.dart';
 import 'package:rize/widgets/home_page_widgets.dart';
 import 'package:rize/widgets/muscle_visualizer.dart';
 import 'package:rize/widgets/workout_rounds_list.dart';
+import 'package:rize/widgets/workout_routines.dart';
 import 'package:rize/widgets/pro_upgrade_cta.dart';
 import 'package:rize/widgets/anamnesis_questionnaire_flow.dart';
 import 'package:rize/widgets/drag_safe_filter_chip.dart';
@@ -390,18 +392,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
       }
       await showDialog<void>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('🛟 Serien-Rettungsring verdient!'),
-          content: const Text(
-            'Dein Rettungsring schützt Deine Serie automatisch, wenn Du einen Tag aussetzt.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Alles klar'),
-            ),
-          ],
-        ),
+        builder: (_) => const RescueRingDialog(),
       );
     } on FirebaseException catch (error) {
       debugPrint('Rescue ring notice unavailable: ${error.code}');
@@ -448,7 +439,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
     return FutureBuilder<WorkoutStreak>(
       future: _streakFuture,
       builder: (BuildContext context, AsyncSnapshot<WorkoutStreak> snapshot) {
-        final int streak = snapshot.data?.current ?? 0;
+        final streak = snapshot.data;
 
         if (plan == null) {
           return _buildNoWorkoutState(streak);
@@ -465,7 +456,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
 
   Widget _pageShell({
     required List<Widget> children,
-    int? streak,
+    required WorkoutStreak? streak,
     bool isCompleted = false,
   }) {
     final DateTime now = DateTime.now();
@@ -487,7 +478,8 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
                     now,
                   ),
                   subtitle: dailyMotivation(now, isCompleted: isCompleted),
-                  streak: streak,
+                  streak: streak?.current,
+                  rescueRings: streak?.rings,
                 ),
                 const SizedBox(height: 18),
                 ...children,
@@ -499,7 +491,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
     );
   }
 
-  Widget _buildNoWorkoutState(int streak) {
+  Widget _buildNoWorkoutState(WorkoutStreak? streak) {
     if (!_showSpinExperience) {
       return _pageShell(
         streak: streak,
@@ -569,10 +561,15 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
     );
   }
 
-  Widget _buildActiveWorkoutState(DailyWorkoutPlan plan, int streak) {
+  Widget _buildActiveWorkoutState(
+    DailyWorkoutPlan plan,
+    WorkoutStreak? streak,
+  ) {
     return _pageShell(
       streak: streak,
       children: <Widget>[
+        const WorkoutRoutineCard(WorkoutRoutine.warmUp),
+        const SizedBox(height: 14),
         if (plan.workouts.length > 1)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -600,6 +597,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
             ),
           ),
         ),
+        const WorkoutRoutineCard(WorkoutRoutine.coolDown),
         const SizedBox(height: 14),
         if (_buildProBanner() case final Widget banner) ...<Widget>[
           banner,
@@ -622,7 +620,7 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
     );
   }
 
-  Widget _buildCompletedState(DailyWorkoutPlan plan, int streak) {
+  Widget _buildCompletedState(DailyWorkoutPlan plan, WorkoutStreak? streak) {
     final Duration remaining = timeUntilTomorrow(DateTime.now());
 
     return _pageShell(
@@ -632,9 +630,11 @@ class _HomePageSlotMachineWidgetState extends State<HomePageSlotMachineWidget> {
         CompletedWorkoutHero(
           workouts: plan.workouts,
           progress: plan.progress,
-          streak: streak,
+          streak: streak?.current ?? 0,
           nextWorkoutIn: compactDuration(remaining),
         ),
+        const SizedBox(height: 14),
+        const WorkoutRoutineCard(WorkoutRoutine.coolDown),
       ],
     );
   }

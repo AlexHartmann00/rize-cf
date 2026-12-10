@@ -157,6 +157,34 @@ void main() {
     },
   );
 
+  testWidgets('home header shows the available rings beside the streak', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final rings in [0, 1, 2]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CoachFloHomeHeader(
+              greeting: 'Guten Morgen, Alex',
+              subtitle: 'Starte bewegt in den Tag.',
+              streak: 12,
+              rescueRings: rings,
+            ),
+          ),
+        ),
+      );
+      expect(find.text('12'), findsOneWidget);
+      expect(find.text('$rings/2'), findsOneWidget);
+      expect(
+        find.byTooltip('Rettungsringe im Vorrat: $rings von 2'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('render completed home preview', (tester) async {
     final path = Platform.environment['RIZE_COMPLETED_PREVIEW'];
     if (path == null) return;
@@ -217,6 +245,7 @@ void main() {
                         greeting: 'Guten Morgen, Alex',
                         subtitle: 'Starte bewegt in den Tag.',
                         streak: 1,
+                        rescueRings: 1,
                       ),
                       const SizedBox(height: 22),
                       CompletedWorkoutHero(

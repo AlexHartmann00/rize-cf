@@ -7,6 +7,8 @@ import 'package:rize/types/workout.dart';
 class WorkoutStreak {
   const WorkoutStreak._(this.current, this.best, this.rings, this.earnedToday);
 
+  static const maxRings = 2;
+
   final int current;
   final int best;
   final int rings;
@@ -53,7 +55,7 @@ class WorkoutStreak {
       daysTowardRing++;
       if (daysTowardRing == 5) {
         daysTowardRing = 0;
-        if (rings < 2) {
+        if (rings < maxRings) {
           rings++;
           earnedToday = date == end;
         }

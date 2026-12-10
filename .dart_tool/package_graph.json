@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "rize",
-      "version": "1.1.3+52",
+      "version": "1.1.4+53",
       "dependencies": [
         "audioplayers",
         "cloud_firestore",

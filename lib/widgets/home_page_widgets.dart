@@ -3,6 +3,7 @@ import 'package:rize/helpers/rize_style_helpers.dart';
 import 'package:rize/types/workout.dart';
 import 'package:rize/widgets/rize_card.dart';
 import 'package:rize/helpers/workout_celebrations.dart';
+import 'package:rize/helpers/workout_streak.dart';
 
 class CoachFloHomeHeader extends StatelessWidget {
   const CoachFloHomeHeader({
@@ -10,11 +11,13 @@ class CoachFloHomeHeader extends StatelessWidget {
     required this.greeting,
     required this.subtitle,
     this.streak,
+    this.rescueRings,
   });
 
   final String greeting;
   final String subtitle;
   final int? streak;
+  final int? rescueRings;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +69,36 @@ class CoachFloHomeHeader extends StatelessWidget {
                     fontSize: 14,
                   ),
                 ),
+                if (rescueRings != null) ...[
+                  const SizedBox(width: 8),
+                  Container(width: 1, height: 14, color: Colors.white24),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message:
+                        'Rettungsringe im Vorrat: $rescueRings von ${WorkoutStreak.maxRings}',
+                    child: ExcludeSemantics(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.support_rounded,
+                            color: Color(0xFFFFCFAB),
+                            size: 17,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '$rescueRings/${WorkoutStreak.maxRings}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

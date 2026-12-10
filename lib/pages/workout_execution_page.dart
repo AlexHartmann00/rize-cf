@@ -12,6 +12,7 @@ import 'package:rize/helpers/screen_awake_service.dart';
 import 'package:rize/types/workout.dart';
 import 'package:rize/widgets/rize_card.dart';
 import 'package:rize/widgets/workout_execution_widgets.dart';
+import 'package:rize/widgets/workout_difficulty_sheet.dart';
 import 'package:rize/widgets/milestone_widgets.dart';
 import 'package:rize/widgets/progress_celebration.dart';
 import 'package:rize/helpers/workout_celebrations.dart';
@@ -64,6 +65,7 @@ class _WorkoutExecutionPageState extends State<WorkoutExecutionPage> {
           : (_target - _remainingSeconds).clamp(0, _target));
   int get _totalTarget => _target * (_isUnilateral ? 2 : 1);
   bool _saving = false;
+  bool _difficultyAsked = false;
   final ScreenAwakeHandle _screenAwake = ScreenAwakeHandle();
 
   int get _target => workoutTargetValue(widget.workout);
@@ -350,8 +352,32 @@ class _WorkoutExecutionPageState extends State<WorkoutExecutionPage> {
         targetValue: _totalTarget,
       );
 
-      await uploadWorkoutToServer(widget.workout);
+      final session = await uploadWorkoutToServer(widget.workout);
       await _screenAwake.setActive(false);
+      if (!mounted) return;
+      if (session != null &&
+          !_difficultyAsked &&
+          shouldAskWorkoutDifficulty(
+            _workoutBeforeCompletion,
+            widget.workout,
+          )) {
+        _difficultyAsked = true;
+        await queueWorkoutCelebration(
+          context,
+          () => showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            isDismissible: false,
+            enableDrag: false,
+            backgroundColor: const Color(0xFF102339),
+            constraints: const BoxConstraints(maxWidth: 560),
+            builder: (_) => WorkoutDifficultySheet(
+              workoutName: widget.workout.name,
+              onSave: (rating) => session.update({'difficultyRating': rating}),
+            ),
+          ),
+        );
+      }
       if (!mounted) return;
       List<ScheduledWorkout>? history;
       try {

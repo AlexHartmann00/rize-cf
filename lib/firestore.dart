@@ -171,9 +171,11 @@ Future<void> updateUserFCMToken(String? fcmToken) async {
   await usersCollection.doc(userId).update({'fcmToken': fcmToken});
 }
 
-Future<void> uploadWorkoutToServer(ScheduledWorkout workout) async {
+Future<DocumentReference<Map<String, dynamic>>?> uploadWorkoutToServer(
+  ScheduledWorkout workout,
+) async {
   final String userId = authServiceNotifier.value.currentUser?.uid ?? '';
-  if (userId.isEmpty) return;
+  if (userId.isEmpty) return null;
   final DateTime now = workout.scheduledDay ??= DateTime.now();
   final Map<String, dynamic> jsonData = workout.toJson()
     ..addAll(<String, dynamic>{
@@ -195,6 +197,7 @@ Future<void> uploadWorkoutToServer(ScheduledWorkout workout) async {
   jsonData['historyId'] = reference.id;
   if (isNewSession) jsonData['createdAt'] = FieldValue.serverTimestamp();
   await reference.set(jsonData, SetOptions(merge: true));
+  return reference;
 }
 
 /// Only one device announces an earned ring for this account and calendar day.

@@ -73,6 +73,11 @@ String completionMessage(ScheduledWorkout workout) {
       : 'Du bist bis zum Ende drangeblieben.';
 }
 
+bool shouldAskWorkoutDifficulty(
+  ScheduledWorkout previous,
+  ScheduledWorkout current,
+) => !previous.isCompleted && current.isCompleted && current.progress == 1;
+
 WorkoutStep completedWorkoutStep(
   WorkoutStep currentStep, {
   int? actualValue,
